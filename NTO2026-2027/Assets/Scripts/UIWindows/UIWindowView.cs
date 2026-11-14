@@ -65,7 +65,7 @@ namespace UIWindows
             }
         }
 
-        protected UIWindowView(UIWindowController controller, string title, Vector2Int size, Vector2Int position)
+        protected UIWindowView(UIWindowController controller, string title, Vector2 size, Vector2 position)
         {
             Controller = controller;
             style.position = UnityEngine.UIElements.Position.Absolute;
