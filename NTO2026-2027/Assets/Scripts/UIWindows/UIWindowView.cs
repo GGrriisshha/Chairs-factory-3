@@ -5,14 +5,18 @@ namespace UIWindows
 {
     public abstract class UIWindowView : VisualElement
     {
-        protected UIWindowController Controller;
+        public UIWindowsParentView ParentView;
+        
+        protected UIWindowController Controller { get; private set; }
         
         private Label _titleLabel;
-        protected VisualElement Content;
+        protected VisualElement Content { get; private set; }
+        protected VisualElement WindowParent { get; private set; }
         
         private string _title;
         private Vector2 _size;
         private Vector2 _position;
+        private bool _active = true;
 
         public string Title
         {
@@ -50,8 +54,18 @@ namespace UIWindows
                 style.translate = new StyleTranslate(new Translate(_position.x, _position.y));
             }
         }
-        
-        public UIWindowView(UIWindowController controller, string title, Vector2Int size, Vector2Int position)
+
+        public bool Active
+        {
+            get => _active;
+            set
+            {
+                _active = value;
+                style.display = _active ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        protected UIWindowView(UIWindowController controller, string title, Vector2Int size, Vector2Int position)
         {
             Controller = controller;
             style.position = UnityEngine.UIElements.Position.Absolute;
@@ -62,6 +76,8 @@ namespace UIWindows
             Position = position;
         }
 
+        public void FocusOn() => ParentView.FocusOn(this);
+
         private void ApplyTemplate()
         {
             var template = Resources.Load<VisualTreeAsset>("Templates/UIWindowTemplate");
@@ -71,9 +87,11 @@ namespace UIWindows
             var header = this.Q("window-header");
             var closeButton = this.Q<Button>("window-close-button");
             Content = this.Q("window-content");
+            WindowParent = this.Q("window-parent");
 
             closeButton.clicked += () => UIWindowsParentController.CloseWindow(Controller.Id);
             header.AddManipulator(new UIWindowDragManipulator(this));
+            WindowParent.AddManipulator(new UIWindowFocusManipulator(this));
         }
 
         public abstract void InitContent();

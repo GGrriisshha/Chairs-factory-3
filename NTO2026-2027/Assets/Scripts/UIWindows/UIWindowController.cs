@@ -5,7 +5,13 @@
         public UIWindowsParentController Controller;
         public readonly string Id;
         
-        protected UIWindowView View;
+        protected UIWindowView View { get; private set; }
+
+        public bool Active
+        {
+            get => View.Active;
+            set => View.Active = value;
+        }
 
         protected UIWindowController(string id)
         {
