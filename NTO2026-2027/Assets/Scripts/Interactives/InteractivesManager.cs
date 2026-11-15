@@ -16,44 +16,15 @@ namespace Chairs.Interactives
         [Header("Interaction"), SerializeField] private LayerMask interactionLayer;
         [SerializeField, Min(0.01f)] private float maxInteractionRayLength;
         
-        [Header("Line Tooltip"), SerializeField] private VisualTreeAsset lineTooltipTemplate;
-        [SerializeField, Min(1)] private float lineTooltipMaxLength;
-        
         private List<Interactive> _interactives;
         private List<Interactive> _activeInteractives;
 
         private Interactive _pointerOnInteractive;
 
-        private VisualElement _tooltipParent;
-        private VisualElement _tooltipContent;
-
         private void Awake()
         {
             _instance = this;
             SetInteractivesList();
-            SetTooltipParent();
-        }
-
-        private void SetTooltipParent()
-        {
-            _tooltipParent = new VisualElement
-            {
-                name = "tooltip-parent",
-                style =
-                {
-                    position = Position.Absolute
-                }
-            };
-            document.rootVisualElement.Add(_tooltipParent);
-
-            _tooltipContent = new VisualElement
-            {
-                name = "tooltip-content"
-            };
-            _tooltipParent.Add(_tooltipContent);
-            
-            UpdateTooltipParentPosition();
-            UpdateLineTooltips();
         }
         
         public static void SetInteractivesList()
@@ -88,66 +59,8 @@ namespace Chairs.Interactives
         
         private void Update()
         {
-            UpdateTooltipParentPosition();
-            UpdateLineTooltips();
             UpdateOutline();
             UpdateInteraction();
-        }
-
-        private void UpdateTooltipParentPosition()
-        {
-            _tooltipParent.style.translate = GetMouseScreenPosition();
-        }
-        
-        private void UpdateLineTooltips()
-        {
-            _tooltipContent.Clear();
-            _activeInteractives.ForEach(UpdateLineTooltip);
-        }
-
-        private void UpdateLineTooltip(Interactive interactive)
-        {
-            var (angle, length) = GetTooltipAngleAndLength(interactive);
-            
-            var templateContainer = lineTooltipTemplate.Instantiate();
-            _tooltipContent.Add(templateContainer);
-            
-            var tooltip = templateContainer.Q("tooltip");
-            tooltip.style.width = length;
-            tooltip.style.maxWidth = length;
-            tooltip.style.minWidth = length;
-            tooltip.style.rotate = new StyleRotate(Quaternion.Euler(0, 0, angle));
-        }
-
-        private (float, float) GetTooltipAngleAndLength(Interactive interactive)
-        {
-            var interactiveScreenPosition = GetObjectScreenPosition(interactive.Transform.position);
-            
-            var mousePosition = GetMouseScreenPosition();
-            
-            var distance = Mathf.Min(lineTooltipMaxLength, Vector2.Distance(interactiveScreenPosition, mousePosition));
-            if (Mathf.Approximately(interactiveScreenPosition.x, mousePosition.x))
-                return (distance, interactiveScreenPosition.y > mousePosition.y ? -90 : 90);
-            
-            var tan = (interactiveScreenPosition.y - mousePosition.y) / (interactiveScreenPosition.x - mousePosition.x);
-            var angle = Mathf.Atan(tan) * Mathf.Rad2Deg;
-
-            if (mousePosition.x > interactiveScreenPosition.x)
-                angle += 180;
-
-            return (angle, distance);
-        }
-
-        private Vector2 GetMouseScreenPosition()
-        {
-            var mousePosition = Mouse.current.position.ReadValue();
-            return new Vector2(mousePosition.x, Screen.height - mousePosition.y);
-        }
-
-        private Vector2 GetObjectScreenPosition(Vector3 position)
-        {
-            var screenPosition = camera.WorldToScreenPoint(position);
-            return new Vector2(screenPosition.x, Screen.height - screenPosition.y);
         }
 
         private void UpdateOutline()

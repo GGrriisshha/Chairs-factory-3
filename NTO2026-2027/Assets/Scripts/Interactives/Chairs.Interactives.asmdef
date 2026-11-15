@@ -2,7 +2,8 @@
     "name": "Chairs.Interactives",
     "rootNamespace": "",
     "references": [
-        "GUID:75469ad4d38634e559750d17036d5f7c"
+        "GUID:75469ad4d38634e559750d17036d5f7c",
+        "GUID:4d78301b55aa429409ede7440904d728"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 370921860}
   - component: {fileID: 370921861}
   - component: {fileID: 370921862}
+  - component: {fileID: 370921863}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -282,6 +283,19 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &370921863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370921855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5314409d7e8f4943b3051e3e442fd64b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.LineTooltipTarget
+  showTooltip: 1
 --- !u!1 &478183846
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,6 +310,7 @@ GameObject:
   - component: {fileID: 478183848}
   - component: {fileID: 478183847}
   - component: {fileID: 478183852}
+  - component: {fileID: 478183853}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -430,6 +445,69 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &478183853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478183846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5314409d7e8f4943b3051e3e442fd64b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.LineTooltipTarget
+  showTooltip: 1
+--- !u!1 &834339767
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 834339769}
+  - component: {fileID: 834339768}
+  m_Layer: 0
+  m_Name: === INTERACTIVES MANAGER
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!114 &834339768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834339767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfa4c49d7dfa451e9e3b295261b108eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.InteractivesManager
+  document: {fileID: 1854590049}
+  camera: {fileID: 1430487019}
+  interactionLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  maxInteractionRayLength: 20
+--- !u!4 &834339769
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834339767}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &891276260
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,6 +649,7 @@ GameObject:
   - component: {fileID: 1344210075}
   - component: {fileID: 1344210074}
   - component: {fileID: 1344210079}
+  - component: {fileID: 1344210080}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -705,6 +784,19 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!114 &1344210080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344210073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5314409d7e8f4943b3051e3e442fd64b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.LineTooltipTarget
+  showTooltip: 1
 --- !u!1 &1430487017
 GameObject:
   m_ObjectHideFlags: 0
@@ -873,6 +965,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 370921859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1655334827
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1655334829}
+  - component: {fileID: 1655334828}
+  m_Layer: 0
+  m_Name: === TOOLTIP MANAGER
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!114 &1655334828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655334827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b87bbcbb0c4ad8bc2f49183808dff3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.TooltipManager
+  document: {fileID: 1854590049}
+  camera: {fileID: 1430487019}
+  lineTooltipTemplate: {fileID: 9197481963319205126, guid: 103d7359242a1434eae50246f9f04c9a, type: 3}
+  lineTooltipMaxLength: 100
+--- !u!4 &1655334829
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655334827}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1854590048
 GameObject:
   m_ObjectHideFlags: 0
@@ -884,7 +1024,6 @@ GameObject:
   - component: {fileID: 1854590050}
   - component: {fileID: 1854590049}
   - component: {fileID: 1854590051}
-  - component: {fileID: 1854590052}
   m_Layer: 5
   m_Name: UIDocument
   m_TagString: Untagged
@@ -944,26 +1083,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.UIWindows::UIWindows.Test
   document: {fileID: 1854590049}
   target: {fileID: 370921860}
---- !u!114 &1854590052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1854590048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bfa4c49d7dfa451e9e3b295261b108eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.InteractivesManager
-  document: {fileID: 1854590049}
-  camera: {fileID: 1430487019}
-  interactionLayer:
-    serializedVersion: 2
-    m_Bits: 1
-  maxInteractionRayLength: 20
-  lineTooltipTemplate: {fileID: 9197481963319205126, guid: 103d7359242a1434eae50246f9f04c9a, type: 3}
-  lineTooltipMaxLength: 100
 --- !u!1 &2080987517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1020,3 +1139,5 @@ SceneRoots:
   - {fileID: 1344210078}
   - {fileID: 478183851}
   - {fileID: 2080987519}
+  - {fileID: 1655334829}
+  - {fileID: 834339769}

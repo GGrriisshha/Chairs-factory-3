@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UIWindows
@@ -6,6 +7,9 @@ namespace UIWindows
     public abstract class UIWindowView : VisualElement
     {
         public UIWindowsParentView ParentView;
+
+        public static event Action<UIWindowView> OnPointerEntered;
+        public static event Action<UIWindowView> OnPointerExited;
         
         protected UIWindowController Controller { get; private set; }
 
@@ -48,6 +52,9 @@ namespace UIWindows
             _titleLabel = this.Q<Label>("window-title");
             Content = this.Q("window-content");
             WindowParent = this.Q("window-parent");
+            
+            WindowParent.RegisterCallback<PointerEnterEvent>(_ => OnPointerEntered?.Invoke(this));
+            WindowParent.RegisterCallback<PointerLeaveEvent>(_ => OnPointerExited?.Invoke(this));
         }
 
         public void UpdatePosition()
