@@ -9,9 +9,9 @@ namespace Chairs.Items
         public readonly string Description;
         public readonly Sprite Icon;
 
-        public readonly uint MaxStack;
+        public readonly int MaxStack;
 
-        public Item(string id, string name, string description, Sprite icon, uint maxStack)
+        public Item(string id, string name, string description, Sprite icon, int maxStack)
         {
             Id = id;
             Name = name;

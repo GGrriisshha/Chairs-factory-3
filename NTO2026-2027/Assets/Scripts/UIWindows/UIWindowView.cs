@@ -8,7 +8,8 @@ namespace UIWindows
         public UIWindowsParentView ParentView;
         
         protected UIWindowController Controller { get; private set; }
-        
+
+        private VisualElement _header;
         private Label _titleLabel;
         protected VisualElement Content { get; private set; }
         protected VisualElement WindowParent { get; private set; }
@@ -21,6 +22,7 @@ namespace UIWindows
             set
             {
                 _title = value;
+                _header.style.display = string.IsNullOrEmpty(value) ?  DisplayStyle.None : DisplayStyle.Flex;
                 _titleLabel.text = _title;
             }
         }
@@ -29,11 +31,11 @@ namespace UIWindows
         
         protected UIWindowView(UIWindowController controller, string title, IWindowPositionSetter positionSetter)
         {
-            _windowPositionSetter = positionSetter;
-            Controller = controller;
-            style.position = Position.Absolute;
-            
             ApplyTemplate();
+            
+            _windowPositionSetter = positionSetter;
+            style.position = Position.Absolute;
+            Controller = controller;
             Title = title;
         }
 
@@ -42,6 +44,7 @@ namespace UIWindows
             var template = Resources.Load<VisualTreeAsset>("Templates/UIWindowTemplate");
             template.CloneTree(this);
 
+            _header = this.Q("window-header");
             _titleLabel = this.Q<Label>("window-title");
             Content = this.Q("window-content");
             WindowParent = this.Q("window-parent");

@@ -1,7 +1,8 @@
-﻿using Chairs.Items;
+﻿using System;
+using Chairs.Items;
 using UnityEngine;
 
-namespace Inventory
+namespace Chairs.Inventory
 {
     public class Slot : ISlot
     {
@@ -21,16 +22,20 @@ namespace Inventory
         
         public void RefreshInfo()
         {
+            if (_amount >= 0 && (_item == null || _amount != 0)) return;
+            
             _amount = Mathf.Max(0, _amount);
             if (_amount == 0)
                 _item = null;
+            Changed?.Invoke();
         }
 
         public void SetItem(Item item, int amount = 1)
         {
             _item = item;
-            _amount = amount;
+            _amount = Mathf.Clamp(amount, 0, item?.MaxStack ?? 0);
             RefreshInfo();
+            Changed?.Invoke();
         }
 
         public void SwapItems(ISlot slot)
@@ -40,5 +45,7 @@ namespace Inventory
             SetItem(slot.Item, slot.Amount);
             slot.SetItem(tempItem, tempCount);
         }
+
+        public event Action Changed;
     }
 }

@@ -964,6 +964,51 @@ MonoBehaviour:
   maxInteractionRayLength: 20
   lineTooltipTemplate: {fileID: 9197481963319205126, guid: 103d7359242a1434eae50246f9f04c9a, type: 3}
   lineTooltipMaxLength: 100
+--- !u!1 &2080987517
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2080987519}
+  - component: {fileID: 2080987518}
+  m_Layer: 0
+  m_Name: === PLAYER INVENTORY MANAGER
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!114 &2080987518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080987517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc79d1a3f7364cc78088242a4da67aad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Inventory::Chairs.Inventory.PlayerInventoryManager
+  config: {fileID: 11400000, guid: 3f72dd7a5f929834baf2c4004c94c4da, type: 2}
+--- !u!4 &2080987519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080987517}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -974,3 +1019,4 @@ SceneRoots:
   - {fileID: 370921859}
   - {fileID: 1344210078}
   - {fileID: 478183851}
+  - {fileID: 2080987519}

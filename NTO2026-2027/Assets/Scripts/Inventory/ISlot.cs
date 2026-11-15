@@ -1,6 +1,7 @@
-﻿using Chairs.Items;
+﻿using System;
+using Chairs.Items;
 
-namespace Inventory
+namespace Chairs.Inventory
 {
     public interface ISlot
     {
@@ -11,5 +12,7 @@ namespace Inventory
 
         public void SetItem(Item item, int amount = 1);
         public void SwapItems(ISlot slot);
+
+        public event Action Changed;
     }
 }

@@ -3,14 +3,14 @@ using UnityEngine;
 
 namespace Items.ScriptableObjects
 {
-    [CreateAssetMenu(fileName = "New Item", menuName = "Chairs/Item", order = 0)]
+    [CreateAssetMenu(fileName = "New Item", menuName = "Chairs/Inventory/Item", order = 0)]
     public class ItemConfig : ScriptableObject
     {
         [SerializeField] private string itemId;
         [SerializeField] private string itemName;
         [SerializeField] private string itemDescription;
         [SerializeField] private Sprite itemIcon;
-        [SerializeField] private uint maxStack;
+        [SerializeField, Min(1)] private int maxStack = 1;
         
         public Item GetItem() =>
             new(

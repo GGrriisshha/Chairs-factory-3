@@ -8,7 +8,7 @@ namespace UIWindows
         [SerializeField] private UIDocument document;
         [SerializeField] private TransformFollowable target;
 
-        private void Start()
+        private void Awake()
         {
             document.rootVisualElement.Add(UIWindowsParentController.Create());
             UIWindowsParentController.OpenWindow(new TestWindowController(1, target));

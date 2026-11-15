@@ -1,16 +1,16 @@
-﻿namespace Inventory
+﻿namespace Chairs.Inventory
 {
     public class InventoryModel
     {
-        public readonly Slot[] Slots;
+        public readonly ISlot[] Slots;
         
-        public InventoryModel(int inventorySize, InventoryConfig.RuntimeStartItemConfig[] startItems)
+        public InventoryModel(InventoryConfig config)
         {
-            Slots = new Slot[inventorySize];
-            for (var i = 0; i < inventorySize; i++)
+            Slots = new ISlot[config.AmountOfSlots];
+            for (var i = 0; i < config.AmountOfSlots; i++)
                 Slots[i] = new Slot();
 
-            foreach (var startItemConfig in startItems)
+            foreach (var startItemConfig in config.Items)
                 Slots[startItemConfig.SlotIndex].SetItem(startItemConfig.Item, startItemConfig.Amount);
         }
     }

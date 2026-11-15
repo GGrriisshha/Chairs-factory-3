@@ -3,15 +3,14 @@ using System.Linq;
 using Chairs.Items;
 using Items.ScriptableObjects;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-namespace Inventory
+namespace Chairs.Inventory
 {
-    [CreateAssetMenu(fileName = "New Inventory Config", menuName = "Chairs/Inventory", order = 0)]
+    [CreateAssetMenu(fileName = "New Inventory Config", menuName = "Chairs/Inventory/Inventory Config", order = 0)]
     public class InventoryConfig : ScriptableObject
     {
         [Serializable]
-        private class StartItemConfig
+        private class InspectorItemConfig
         {
             [SerializeField] private ItemConfig item;
             [SerializeField, Min(1)] private int amount;
@@ -35,24 +34,16 @@ namespace Inventory
                 SlotIndex = slotIndex;
             }
         }
-        
-        [Header("General"), SerializeField, Min(1)] private Vector2Int gridSize = Vector2Int.one;
-        [SerializeField, Min(1)] private float slotSize;
-        
-        [Header("Start"), SerializeField] private StartItemConfig[] itemsOnStart;
-        
-        [Header("Assets"), SerializeField] private VisualTreeAsset slotAsset;
-        [SerializeField] private VisualTreeAsset itemAsset;
-        [SerializeField] private VisualTreeAsset inventoryContentTemplateAsset;
 
-        public Vector2Int GridSize => gridSize;
-        public float SlotSize => slotSize;
-
-        public RuntimeStartItemConfig[] ItemsOnStart => 
-            itemsOnStart.Select(c => new RuntimeStartItemConfig(c.Item.GetItem(), c.Amount, c.SlotIndex)).ToArray();
-
-        public VisualTreeAsset SlotAsset => slotAsset;
-        public VisualTreeAsset ItemAsset => itemAsset;
-        public VisualTreeAsset InventoryContentTemplateAsset => inventoryContentTemplateAsset;
+        [Header("Data"), SerializeField, Min(1)] private int amountOfSlots = 1;
+        [SerializeField] private InspectorItemConfig[] items;
+        
+        [Header("UI"), SerializeField] private string uiName = "Inventory";
+        
+        public int AmountOfSlots => amountOfSlots;
+        public RuntimeStartItemConfig[] Items => 
+            items.Select(c => new RuntimeStartItemConfig(c.Item.GetItem(), c.Amount, c.SlotIndex)).ToArray();
+        
+        public string UIName => uiName;
     }
 }
