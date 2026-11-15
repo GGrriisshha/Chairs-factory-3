@@ -5,8 +5,8 @@ namespace UIWindows
 {
     public class TestWindowView : UIWindowView
     {
-        public TestWindowView(UIWindowController controller, string title, Transform target) :
-            base(controller, title, new TransformFollowPositionSetter(target))
+        public TestWindowView(UIWindowController controller, string title, TransformFollowable target) :
+            base(controller, title, new FollowPositionSetter(target))
         {
         }
 

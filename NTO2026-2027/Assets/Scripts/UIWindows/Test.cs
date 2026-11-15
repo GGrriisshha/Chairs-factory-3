@@ -6,7 +6,7 @@ namespace UIWindows
     public class Test : MonoBehaviour
     {
         [SerializeField] private UIDocument document;
-        [SerializeField] private Transform target;
+        [SerializeField] private TransformFollowable target;
 
         private void Start()
         {

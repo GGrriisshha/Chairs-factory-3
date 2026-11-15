@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 370921858}
   - component: {fileID: 370921857}
   - component: {fileID: 370921856}
+  - component: {fileID: 370921860}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -232,6 +233,19 @@ Transform:
   - {fileID: 1540746165}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &370921860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370921855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75acfb4b6ab44905aa654a134847248c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.UIWindows::UIWindows.TransformFollowable
+  positionTransform: {fileID: 1540746165}
 --- !u!1 &891276260
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chairs.UIWindows::UIWindows.Test
   document: {fileID: 1854590049}
-  target: {fileID: 1540746165}
+  target: {fileID: 370921860}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

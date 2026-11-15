@@ -1,12 +1,10 @@
-﻿using UnityEngine;
-
-namespace UIWindows
+﻿namespace UIWindows
 {
     public class TestWindowController : UIWindowController
     {
-        private readonly Transform _target;
+        private readonly TransformFollowable _target;
         
-        public TestWindowController(int n, Transform target) : base($"Test {n}")
+        public TestWindowController(int n, TransformFollowable target) : base($"Test {n}")
         {
             _target = target;
         }

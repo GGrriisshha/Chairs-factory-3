@@ -50,7 +50,9 @@ namespace UIWindows
         public void UpdatePosition()
         {
             var position = _windowPositionSetter.Position;
+            var show = _windowPositionSetter.Show;
             style.translate = new StyleTranslate(new Translate(position.x, position.y));
+            style.visibility = show ? Visibility.Visible : Visibility.Hidden;
         }
 
         public abstract void InitContent();
