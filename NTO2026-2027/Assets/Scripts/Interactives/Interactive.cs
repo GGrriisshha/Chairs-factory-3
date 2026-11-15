@@ -5,20 +5,41 @@ namespace Chairs.Interactives
 {
     public abstract class Interactive : MonoBehaviour, IInteractive
     {
-        [SerializeField] protected bool canBeInteracted = true;
-        public bool CanBeInteracted => canBeInteracted;
+        [SerializeField] private bool canBeInteracted = true;
+        [SerializeField] private Collider collider;
 
-        private bool _onScreen;
-        public bool OnScreen => _onScreen;
+        public bool CanBeInteracted
+        {
+            get => canBeInteracted;
+            protected set
+            {
+                canBeInteracted = value;
+                ActivityUpdated?.Invoke(this);
+            }
+        }
+        public Collider Collider => collider;
 
-        public event Action Interact;
+        public bool OnScreen { get; private set; }
 
-        private void OnEnable() => Interact += OnInteract;
-        private void OnDisable() => Interact -= OnInteract;
+        public event Action<IInteractive> Interact;
+        public event Action<IInteractive> ActivityUpdated;
 
+        private void OnEnable() => Interact += InteractFiller;
+        private void OnDisable() => Interact -= InteractFiller;
+
+        private void InteractFiller(IInteractive _) => OnInteract();
+        
         protected abstract void OnInteract();
 
-        private void OnBecameInvisible() => _onScreen = false;
-        private void OnBecameVisible() => _onScreen = true;
+        private void OnBecameVisible() => SetOnScreen(true);
+        private void OnBecameInvisible() => SetOnScreen(false);
+
+        private void SetOnScreen(bool onScreen)
+        {
+            OnScreen = onScreen;
+            ActivityUpdated?.Invoke(this);
+        }
+
+        private void OnValidate() => ActivityUpdated?.Invoke(this);
     }
 }

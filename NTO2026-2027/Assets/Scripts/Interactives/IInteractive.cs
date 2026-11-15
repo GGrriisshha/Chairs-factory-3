@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace Chairs.Interactives
 {
@@ -6,6 +7,9 @@ namespace Chairs.Interactives
     {
         public bool CanBeInteracted { get; }
         public bool OnScreen { get; }
-        public event Action Interact;
+        public Collider Collider { get; }
+
+        public event Action<IInteractive> Interact;
+        public event Action<IInteractive> ActivityUpdated;
     }
 }
