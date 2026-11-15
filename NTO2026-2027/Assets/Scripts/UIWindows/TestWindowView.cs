@@ -5,13 +5,14 @@ namespace UIWindows
 {
     public class TestWindowView : UIWindowView
     {
-        public TestWindowView(UIWindowController controller, string title, Vector2Int size, Vector2Int position) : base(controller, title, size, position)
+        public TestWindowView(UIWindowController controller, string title, Transform target) :
+            base(controller, title, new TransformFollowPositionSetter(target))
         {
         }
 
         public override void InitContent()
         {
-            Content.Add(new Label("Test"){style = { color = Color.black } });
+            Content.Add(new Label("Testeeeeeeeeeeeeeeeeeee"){style = { color = Color.black } });
         }
     }
 }

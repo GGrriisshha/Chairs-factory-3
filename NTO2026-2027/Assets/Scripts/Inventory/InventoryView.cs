@@ -8,7 +8,7 @@ namespace Inventory
         private readonly InventoryConfig _config;
         
         public InventoryView(UIWindowController controller, InventoryConfig config) :
-            base(controller, "Inventory", new Vector2(500, 500), new Vector2(150, 150))
+            base(controller, "Inventory", new ConstantValuePositionSetter(150, 150))
         {
             _config = config;
         }

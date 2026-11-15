@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 
 namespace UIWindows
 {
@@ -25,28 +24,25 @@ namespace UIWindows
             if (_instance == null)
                 throw new Exception();
 
-            foreach (var windowController in _instance._model.Controllers.Where(windowController =>
-                         windowController.Active))
+            foreach (var windowController in _instance._model.Controllers)
                 windowController.Update();
         }
 
-        public static void OpenWindow(UIWindowController controller)
+        public static UIWindowController OpenWindow(UIWindowController controller)
         {
             if (_instance == null)
                 throw new Exception();
 
             var c = _instance._model.Controllers.Find(c => c.Id == controller.Id);
             if (c != null)
-            {
-                c.Active = true;
-                return;
-            }
+                return c;
 
             controller.Controller = _instance;
             _instance._model.Controllers.Add(controller);
             _instance._view.AddView(controller.GetView());
 
             controller.Opened();
+            return controller;
         }
 
         public static void CloseWindow(string id)
@@ -67,5 +63,13 @@ namespace UIWindows
 
         public static UIWindowController GetController(string id) =>
             _instance == null ? throw new Exception() : _instance._model.Controllers.Find(c => c.Id == id);
+        
+        public static T GetController<T>() where T : UIWindowController =>
+            _instance == null ? throw new Exception() : _instance._model.Controllers.Find(c => c is T) as T;
+
+        public static T GetController<T>(string id) where T : UIWindowController =>
+            _instance == null
+                ? throw new Exception()
+                : _instance._model.Controllers.Find(c => c is T && c.Id == id) as T;
     }
 }

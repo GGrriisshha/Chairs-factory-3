@@ -6,11 +6,12 @@ namespace UIWindows
     public class Test : MonoBehaviour
     {
         [SerializeField] private UIDocument document;
+        [SerializeField] private Transform target;
 
         private void Start()
         {
             document.rootVisualElement.Add(UIWindowsParentController.Create());
-            UIWindowsParentController.OpenWindow(new TestWindowController(1));
+            UIWindowsParentController.OpenWindow(new TestWindowController(1, target));
         }
 
         private void Update() => UIWindowsParentController.Update();

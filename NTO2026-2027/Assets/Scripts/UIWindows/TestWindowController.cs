@@ -4,15 +4,16 @@ namespace UIWindows
 {
     public class TestWindowController : UIWindowController
     {
-        public TestWindowController(int n) : base($"Test {n}")
+        private readonly Transform _target;
+        
+        public TestWindowController(int n, Transform target) : base($"Test {n}")
         {
+            _target = target;
         }
 
         protected override UIWindowView CreateView()
         {
-            var size = new Vector2Int(200, 200);
-            var pos = Vector2Int.zero;
-            var view = new TestWindowView(this, "Test", size, pos);
+            var view = new TestWindowView(this, "Test", _target);
             view.InitContent();
             return view;
         }

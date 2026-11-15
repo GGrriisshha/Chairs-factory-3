@@ -7,18 +7,18 @@
         
         protected UIWindowView View { get; private set; }
 
-        public bool Active
-        {
-            get => View.Active;
-            set => View.Active = value;
-        }
-
         protected UIWindowController(string id)
         {
             Id = id;
         }
 
-        public virtual void Update(){}
+        public void Update()
+        {
+            View.UpdatePosition();
+            UpdateLogic();
+        }
+        
+        protected virtual void UpdateLogic(){}
 
         public UIWindowView GetView()
         {
