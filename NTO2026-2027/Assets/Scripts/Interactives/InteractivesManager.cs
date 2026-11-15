@@ -22,6 +22,8 @@ namespace Chairs.Interactives
         private List<Interactive> _interactives;
         private List<Interactive> _activeInteractives;
 
+        private Interactive _pointerOnInteractive;
+
         private VisualElement _tooltipParent;
         private VisualElement _tooltipContent;
 
@@ -88,6 +90,7 @@ namespace Chairs.Interactives
         {
             UpdateTooltipParentPosition();
             UpdateLineTooltips();
+            UpdateOutline();
             UpdateInteraction();
         }
 
@@ -147,6 +150,22 @@ namespace Chairs.Interactives
             return new Vector2(screenPosition.x, Screen.height - screenPosition.y);
         }
 
+        private void UpdateOutline()
+        {
+            if (RaycastInteractive(out var interactive))
+            {
+                if (interactive == _pointerOnInteractive) return;
+                _pointerOnInteractive?.PointerExited();
+                interactive.PointerEntered();
+                _pointerOnInteractive = interactive;
+            }
+            else
+            {
+                _pointerOnInteractive?.PointerExited();
+                _pointerOnInteractive = null;
+            }
+        }
+        
         private void UpdateInteraction()
         {
             if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -155,13 +174,23 @@ namespace Chairs.Interactives
 
         private void TryToInteract()
         {
-            var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            if (!Physics.Raycast(ray, out var hit, maxInteractionRayLength, interactionLayer) ||
-                !hit.transform.TryGetComponent<Interactive>(out var interactive) ||
-                !interactive.CanBeInteracted)
-                return;
+            if (RaycastInteractive(out var interactive))
+                interactive.Interact();
+        }
 
-            interactive.Interact();
+        private bool RaycastInteractive(out Interactive interactive)
+        {
+            var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            if (Physics.Raycast(ray, out var hit, maxInteractionRayLength, interactionLayer) &&
+                hit.transform.TryGetComponent<Interactive>(out var i) &&
+                i.CanBeInteracted)
+            {
+                interactive = i;
+                return true;
+            }
+
+            interactive = null;
+            return false;
         }
     }
 }

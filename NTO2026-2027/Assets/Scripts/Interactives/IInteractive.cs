@@ -8,8 +8,12 @@ namespace Chairs.Interactives
         public bool CanBeInteracted { get; }
         public bool OnScreen { get; }
         public Transform Transform { get; }
+        public Outline Outline { get; }
 
         public event Action OnInteracted;
         public event Action<IInteractive> ActivityUpdated;
+
+        public void PointerEntered();
+        public void PointerExited();
     }
 }

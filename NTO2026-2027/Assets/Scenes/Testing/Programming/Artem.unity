@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 370921856}
   - component: {fileID: 370921860}
   - component: {fileID: 370921861}
+  - component: {fileID: 370921862}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -261,7 +262,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
   rootTransform: {fileID: 370921859}
+  outline: {fileID: 370921862}
   log: 1
+--- !u!114 &370921862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 370921855}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &478183846
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,6 +295,7 @@ GameObject:
   - component: {fileID: 478183849}
   - component: {fileID: 478183848}
   - component: {fileID: 478183847}
+  - component: {fileID: 478183852}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -296,6 +317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
   rootTransform: {fileID: 478183851}
+  outline: {fileID: 478183852}
   log: 3
 --- !u!65 &478183848
 BoxCollider:
@@ -390,6 +412,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &478183852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478183846}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &891276260
 GameObject:
   m_ObjectHideFlags: 0
@@ -530,6 +570,7 @@ GameObject:
   - component: {fileID: 1344210076}
   - component: {fileID: 1344210075}
   - component: {fileID: 1344210074}
+  - component: {fileID: 1344210079}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -551,6 +592,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
   rootTransform: {fileID: 1344210078}
+  outline: {fileID: 1344210079}
   log: 2
 --- !u!65 &1344210075
 BoxCollider:
@@ -645,6 +687,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1344210079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344210073}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1430487017
 GameObject:
   m_ObjectHideFlags: 0

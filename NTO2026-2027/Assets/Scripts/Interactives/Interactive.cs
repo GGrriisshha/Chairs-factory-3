@@ -7,6 +7,7 @@ namespace Chairs.Interactives
     {
         [SerializeField] private bool canBeInteracted = true;
         [SerializeField] private Transform rootTransform;
+        [SerializeField] private Outline outline;
 
         public bool CanBeInteracted
         {
@@ -18,16 +19,17 @@ namespace Chairs.Interactives
             }
         }
         public Transform Transform => rootTransform;
+        public Outline Outline => outline;
 
         public bool OnScreen { get; private set; }
 
         public event Action OnInteracted;
         public event Action<IInteractive> ActivityUpdated;
 
-        public void Interact()
-        {
-            OnInteracted?.Invoke();
-        }
+        public void PointerEntered() => Outline.enabled = true;
+        public void PointerExited() => Outline.enabled = false;
+        
+        public void Interact() => OnInteracted?.Invoke();
 
         private void OnBecameVisible() => SetOnScreen(true);
         private void OnBecameInvisible() => SetOnScreen(false);
