@@ -6,7 +6,7 @@ namespace Chairs.Interactives
     public abstract class Interactive : MonoBehaviour, IInteractive
     {
         [SerializeField] private bool canBeInteracted = true;
-        [SerializeField] private Collider collider;
+        [SerializeField] private Transform rootTransform;
 
         public bool CanBeInteracted
         {
@@ -17,19 +17,17 @@ namespace Chairs.Interactives
                 ActivityUpdated?.Invoke(this);
             }
         }
-        public Collider Collider => collider;
+        public Transform Transform => rootTransform;
 
         public bool OnScreen { get; private set; }
 
-        public event Action<IInteractive> Interact;
+        public event Action OnInteracted;
         public event Action<IInteractive> ActivityUpdated;
 
-        private void OnEnable() => Interact += InteractFiller;
-        private void OnDisable() => Interact -= InteractFiller;
-
-        private void InteractFiller(IInteractive _) => OnInteract();
-        
-        protected abstract void OnInteract();
+        public void Interact()
+        {
+            OnInteracted?.Invoke();
+        }
 
         private void OnBecameVisible() => SetOnScreen(true);
         private void OnBecameInvisible() => SetOnScreen(false);

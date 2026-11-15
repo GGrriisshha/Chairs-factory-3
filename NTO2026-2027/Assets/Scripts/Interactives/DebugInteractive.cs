@@ -4,9 +4,11 @@ namespace Chairs.Interactives
 {
     public class DebugInteractive : Interactive
     {
-        protected override void OnInteract()
-        {
-            Debug.Log($"Interacted {name}");
-        }
+        [Header("Debug"), SerializeField] private string log;
+        
+        private void OnEnable() => OnInteracted += Log;
+        private void OnDisable() => OnInteracted -= Log;
+        
+        private void Log() => Debug.Log(log);
     }
 }

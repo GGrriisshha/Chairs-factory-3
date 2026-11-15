@@ -260,7 +260,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
-  collider: {fileID: 370921856}
+  rootTransform: {fileID: 370921859}
+  log: 1
 --- !u!1 &478183846
 GameObject:
   m_ObjectHideFlags: 0
@@ -294,7 +295,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
-  collider: {fileID: 478183848}
+  rootTransform: {fileID: 478183851}
+  log: 3
 --- !u!65 &478183848
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -548,7 +550,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
   canBeInteracted: 1
-  collider: {fileID: 1344210075}
+  rootTransform: {fileID: 1344210078}
+  log: 2
 --- !u!65 &1344210075
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -897,8 +900,8 @@ MonoBehaviour:
   camera: {fileID: 1430487019}
   interactionLayer:
     serializedVersion: 2
-    m_Bits: 0
-  maxInteractionRayLength: 0
+    m_Bits: 1
+  maxInteractionRayLength: 20
   lineTooltipTemplate: {fileID: 9197481963319205126, guid: 103d7359242a1434eae50246f9f04c9a, type: 3}
   lineTooltipMaxLength: 100
 --- !u!1660057539 &9223372036854775807

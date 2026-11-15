@@ -7,9 +7,9 @@ namespace Chairs.Interactives
     {
         public bool CanBeInteracted { get; }
         public bool OnScreen { get; }
-        public Collider Collider { get; }
+        public Transform Transform { get; }
 
-        public event Action<IInteractive> Interact;
+        public event Action OnInteracted;
         public event Action<IInteractive> ActivityUpdated;
     }
 }

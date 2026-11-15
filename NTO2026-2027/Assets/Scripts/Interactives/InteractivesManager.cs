@@ -88,6 +88,7 @@ namespace Chairs.Interactives
         {
             UpdateTooltipParentPosition();
             UpdateLineTooltips();
+            UpdateInteraction();
         }
 
         private void UpdateTooltipParentPosition()
@@ -117,7 +118,7 @@ namespace Chairs.Interactives
 
         private (float, float) GetTooltipAngleAndLength(Interactive interactive)
         {
-            var interactiveScreenPosition = GetObjectScreenPosition(interactive.Collider.transform.position);
+            var interactiveScreenPosition = GetObjectScreenPosition(interactive.Transform.position);
             
             var mousePosition = GetMouseScreenPosition();
             
@@ -144,6 +145,23 @@ namespace Chairs.Interactives
         {
             var screenPosition = camera.WorldToScreenPoint(position);
             return new Vector2(screenPosition.x, Screen.height - screenPosition.y);
+        }
+
+        private void UpdateInteraction()
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+                TryToInteract();
+        }
+
+        private void TryToInteract()
+        {
+            var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            if (!Physics.Raycast(ray, out var hit, maxInteractionRayLength, interactionLayer) ||
+                !hit.transform.TryGetComponent<Interactive>(out var interactive) ||
+                !interactive.CanBeInteracted)
+                return;
+
+            interactive.Interact();
         }
     }
 }
