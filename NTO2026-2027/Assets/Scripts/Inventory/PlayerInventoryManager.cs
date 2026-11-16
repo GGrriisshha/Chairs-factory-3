@@ -1,12 +1,11 @@
-﻿using System;
-using UIWindows;
+﻿using UIWindows;
 using UnityEngine;
 
 namespace Chairs.Inventory
 {
     public class PlayerInventoryManager : MonoBehaviour
     {
-        [SerializeField] private InventoryConfig config;
+        [SerializeField] private PlayerInventoryConfig config;
 
         private void Start()
         {

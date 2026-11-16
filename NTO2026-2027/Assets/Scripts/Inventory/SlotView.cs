@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Chairs.Inventory
@@ -28,13 +29,18 @@ namespace Chairs.Inventory
             _itemIcon = slotInstance.Q<Image>("slot-icon");
             _itemAmount = slotInstance.Q<Label>("slot-amount");
             
-            this.AddManipulator(new SlotManipulator(_slot));
+            this.AddManipulator(new SlotManipulator(_slot, this));
         }
 
         public void Redraw()
         {
             _itemIcon.sprite = _slot.Item?.Icon;
             _itemAmount.text = _slot.Item == null ? "" : _slot.Amount.ToString();
+        }
+
+        public void Clicked(int button)
+        {
+            _slot.Interact(button, PlayerInventoryController.PlayerSlot);
         }
     }
 }

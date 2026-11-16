@@ -9,15 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 929fb77e546246a2a6e1680ba24d1625, type: 3}
+  m_Script: {fileID: 11500000, guid: 5710f575b3014de388f3dbb47262f279, type: 3}
   m_Name: Player Inventory Config
-  m_EditorClassIdentifier: Chairs.Inventory::Chairs.Inventory.InventoryConfig
+  m_EditorClassIdentifier: Chairs.Inventory::Chairs.Inventory.PlayerInventoryConfig
   amountOfSlots: 5
   items:
   - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
     amount: 10
-    slotIndex: 1
+    slotIndex: 2
   - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
     amount: 20
-    slotIndex: 3
+    slotIndex: 4
   uiName: 
+  playerItemPlaneLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  defaultPlayerItemHeight: 0.5

@@ -13,6 +13,8 @@ namespace Chairs.Inventory
         public void SetItem(Item item, int amount = 1);
         public void SwapItems(ISlot slot);
 
+        public void Interact(int mode, ISlot slot);
+
         public event Action Changed;
     }
 }

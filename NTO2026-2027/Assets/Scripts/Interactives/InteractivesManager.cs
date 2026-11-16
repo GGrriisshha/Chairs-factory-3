@@ -14,7 +14,6 @@ namespace Chairs.Interactives
         [SerializeField] private Camera camera;
 
         [Header("Interaction"), SerializeField] private LayerMask interactionLayer;
-        [SerializeField, Min(0.01f)] private float maxInteractionRayLength;
         
         private List<Interactive> _interactives;
         private List<Interactive> _activeInteractives;
@@ -94,7 +93,7 @@ namespace Chairs.Interactives
         private bool RaycastInteractive(out Interactive interactive)
         {
             var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            if (Physics.Raycast(ray, out var hit, maxInteractionRayLength, interactionLayer) &&
+            if (Physics.Raycast(ray, out var hit, 1000, interactionLayer) &&
                 hit.transform.TryGetComponent<Interactive>(out var i) &&
                 i.CanBeInteracted)
             {

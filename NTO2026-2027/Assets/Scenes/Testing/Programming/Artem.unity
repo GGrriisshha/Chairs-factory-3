@@ -492,7 +492,6 @@ MonoBehaviour:
   interactionLayer:
     serializedVersion: 2
     m_Bits: 1
-  maxInteractionRayLength: 20
 --- !u!4 &834339769
 Transform:
   m_ObjectHideFlags: 0

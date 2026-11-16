@@ -1,6 +1,4 @@
-﻿using UnityEngine;
-
-namespace UIWindows
+﻿namespace UIWindows
 {
     public abstract class UIWindowController
     {

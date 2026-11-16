@@ -1,13 +1,20 @@
 ﻿using UIWindows;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Chairs.Inventory
 {
     public class PlayerInventoryController : UIWindowController
     {
-        private readonly InventoryConfig _config;
+        private readonly PlayerInventoryConfig _config;
+        private readonly Camera _camera;
+
+        public static Slot PlayerSlot { get; private set; }
+        private Transform _playerSlotItemTransform;
         
-        public PlayerInventoryController(InventoryConfig config) : base("Inventory")
+        public PlayerInventoryController(PlayerInventoryConfig config) : base("Inventory")
         {
+            _camera = Camera.main;
             _config = config;
         }
 
@@ -16,6 +23,74 @@ namespace Chairs.Inventory
             var view = new InventoryUIView(this, _config, new ConstantValuePositionSetter(960, 960));
             view.InitContent();
             return view;
+        }
+
+        public override void Opened() => PreparePlayerSlot();
+        public override void Closed() => PlayerSlot = null;
+
+        private void PreparePlayerSlot()
+        {
+            PrepareRepresentationElements();
+            
+            PlayerSlot = new Slot();
+            PlayerSlot.Changed += PlayerSlotChanged;
+            PlayerSlotChanged();
+        }
+
+        private void PrepareRepresentationElements()
+        {
+            _playerSlotItemTransform = new GameObject("Player Slot Representation").transform;
+        }
+        
+        protected override void UpdateLogic()
+        {
+            UpdatePlayerSlotPosition();
+        }
+
+        private void UpdatePlayerSlotPosition()
+        {
+            if (PlayerSlot.Item == null)
+                return;
+
+            var mousePosition = Mouse.current.position.ReadValue();
+            
+            var ray = _camera.ScreenPointToRay(mousePosition);
+            if (Physics.Raycast(ray, out var hit, 1000, _config.PlayerItemPlaneLayerMask))
+            {
+                _playerSlotItemTransform.position = hit.point;
+            }
+            else
+            {
+                var plane = new Plane(Vector3.up, _config.DefaultPlayerItemHeight);
+                if (plane.Raycast(ray, out var hitDistance))
+                {
+                    _playerSlotItemTransform.position = ray.GetPoint(hitDistance);
+                }
+                else
+                {
+                    _playerSlotItemTransform.position = Vector3.up * 1000;
+                }
+            }
+        }
+        
+        private void PlayerSlotChanged()
+        {
+            ClearRepresentation();
+            SetRepresentation();
+        }
+
+        private void ClearRepresentation()
+        {
+            if (_playerSlotItemTransform.childCount == 0)
+                return;
+            Object.Destroy(_playerSlotItemTransform.GetChild(0).gameObject);
+        }
+
+        private void SetRepresentation()
+        {
+            if (PlayerSlot.Item == null)
+                return;
+            Object.Instantiate(PlayerSlot.Item.Representation3DPrefab, _playerSlotItemTransform);
         }
     }
 }
