@@ -8,7 +8,7 @@ namespace Chairs.Inventory
     {
         private Item _item;
         private int _amount;
-
+        
         public Item Item
         {
             get
@@ -19,6 +19,25 @@ namespace Chairs.Inventory
         }
 
         public int Amount => _amount;
+
+        private int _maxStackOverride = -1;
+
+        public int MaxStackOverride
+        {
+            get => _maxStackOverride;
+            set => _maxStackOverride = value is -1 or > 0 ? value : -1;
+        }
+
+        public int GetCorrectMaxStack()
+        {
+            if (Item == null)
+                return 0;
+
+            if (MaxStackOverride == -1)
+                return Item.MaxStack;
+            
+            return Mathf.Min(Item.MaxStack, MaxStackOverride);
+        }
         
         public void RefreshInfo()
         {
@@ -33,7 +52,7 @@ namespace Chairs.Inventory
         public void SetItem(Item item, int amount = 1)
         {
             _item = item;
-            _amount = Mathf.Clamp(amount, 0, item?.MaxStack ?? 0);
+            _amount = Mathf.Clamp(amount, 0, GetCorrectMaxStack());
             RefreshInfo();
             Changed?.Invoke();
         }
@@ -85,7 +104,7 @@ namespace Chairs.Inventory
                 return false;
             
             var amountToPut = Mathf.Min(slot.Amount,
-                Item.MaxStack - Amount);
+                GetCorrectMaxStack() - Amount);
             
             SetItem(Item, Amount + amountToPut);
             slot.SetItem(Item, slot.Amount - amountToPut);
@@ -113,7 +132,7 @@ namespace Chairs.Inventory
             if (Item != null && Item.Id != slot.Item.Id)
                 return false;
             
-            if (Item != null && Amount == Item.MaxStack)
+            if (Item != null && Amount == GetCorrectMaxStack())
                 return false;
             
             SetItem(slot.Item, Amount + 1);
