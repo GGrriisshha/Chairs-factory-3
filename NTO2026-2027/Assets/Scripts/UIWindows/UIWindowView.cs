@@ -32,10 +32,20 @@ namespace UIWindows
         }
 
         private readonly IWindowPositionSetter _windowPositionSetter;
+
+        protected UIWindowView(UIWindowController controller, IWindowPositionSetter positionSetter) :
+            this(controller, "", positionSetter){}
         
-        protected UIWindowView(UIWindowController controller, string title, IWindowPositionSetter positionSetter)
+        protected UIWindowView(UIWindowController controller, string title, IWindowPositionSetter positionSetter) :
+            this(controller, title, positionSetter, new Translate(
+                new Length(-50, LengthUnit.Percent), 
+                new Length(-50, LengthUnit.Percent))){}
+        
+        protected UIWindowView(UIWindowController controller, string title, IWindowPositionSetter positionSetter, Translate offset)
         {
             ApplyTemplate();
+            
+            WindowParent.style.translate = offset;
             
             _windowPositionSetter = positionSetter;
             style.position = Position.Absolute;

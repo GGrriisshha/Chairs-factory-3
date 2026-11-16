@@ -12,9 +12,9 @@ namespace Chairs.Inventory
         
         public SlotView(ISlot slot)
         {
+            _slot = slot;
             LoadTemplate();
             
-            _slot = slot;
             _slot.Changed += Redraw;
             Redraw();
         }
@@ -27,6 +27,8 @@ namespace Chairs.Inventory
 
             _itemIcon = slotInstance.Q<Image>("slot-icon");
             _itemAmount = slotInstance.Q<Label>("slot-amount");
+            
+            this.AddManipulator(new SlotManipulator(_slot));
         }
 
         public void Redraw()

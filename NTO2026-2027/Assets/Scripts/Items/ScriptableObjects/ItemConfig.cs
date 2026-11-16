@@ -8,7 +8,7 @@ namespace Items.ScriptableObjects
     {
         [SerializeField] private string itemId;
         [SerializeField] private string itemName;
-        [SerializeField] private string itemDescription;
+        [SerializeField, Multiline] private string itemDescription;
         [SerializeField] private Sprite itemIcon;
         [SerializeField, Min(1)] private int maxStack = 1;
         
