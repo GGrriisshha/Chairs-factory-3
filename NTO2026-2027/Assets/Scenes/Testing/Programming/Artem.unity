@@ -1096,6 +1096,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2080987519}
   - component: {fileID: 2080987518}
+  - component: {fileID: 2080987520}
   m_Layer: 0
   m_Name: === PLAYER INVENTORY MANAGER
   m_TagString: Untagged
@@ -1131,6 +1132,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2080987520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2080987517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87374568414748c6ae5f46a4556961d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Inventory::Chairs.Inventory.PlayerSlotTooltipManager
+  document: {fileID: 1854590049}
+  template: {fileID: 9197481963319205126, guid: d1370186fa3197e4683dd53253dff56b, type: 3}
+  camera: {fileID: 1430487019}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

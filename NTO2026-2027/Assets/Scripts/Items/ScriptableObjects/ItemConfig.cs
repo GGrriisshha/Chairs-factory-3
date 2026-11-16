@@ -12,7 +12,7 @@ namespace Items.ScriptableObjects
         [SerializeField, Min(1)] private int maxStack = 1;
         
         [Header("Representation"), SerializeField] private Sprite itemIcon;
-        [SerializeField] private Transform representation3DPrefab;
+        [SerializeField] private ItemRepresentation representationPrefab;
         
         public Item GetItem() =>
             new(
@@ -21,6 +21,6 @@ namespace Items.ScriptableObjects
                 itemDescription,
                 itemIcon,
                 maxStack,
-                representation3DPrefab);
+                representationPrefab);
     }
 }

@@ -1,7 +1,9 @@
-﻿using Chairs.Items;
+﻿using System;
+using Chairs.Items;
 using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Object = UnityEngine.Object;
 
 namespace Chairs.Inventory
 {
@@ -15,6 +17,8 @@ namespace Chairs.Inventory
 
         public static Slot PlayerSlot { get; private set; }
         private Transform _playerSlotItemTransform;
+
+        public static event Action<ItemRepresentation> OnPlayerSlotRepresentationChanged;
         
         public PlayerInventoryController(PlayerInventoryConfig config) : base("Inventory")
         {
@@ -90,7 +94,8 @@ namespace Chairs.Inventory
         private void PlayerSlotChanged()
         {
             ClearRepresentation();
-            SetRepresentation();
+            var instance = SetRepresentation();
+            OnPlayerSlotRepresentationChanged?.Invoke(instance);
         }
 
         private void ClearRepresentation()
@@ -100,11 +105,9 @@ namespace Chairs.Inventory
             Object.Destroy(_playerSlotItemTransform.GetChild(0).gameObject);
         }
 
-        private void SetRepresentation()
+        private ItemRepresentation SetRepresentation()
         {
-            if (PlayerSlot.Item == null)
-                return;
-            Object.Instantiate(PlayerSlot.Item.Representation3DPrefab, _playerSlotItemTransform);
+            return PlayerSlot.Item == null ? null : Object.Instantiate(PlayerSlot.Item.RepresentationPrefab, _playerSlotItemTransform);
         }
 
         public static (Item, int)[] AddItemsToExcess(params (Item, int)[] items) => _instance._model.AddToExcess(items);

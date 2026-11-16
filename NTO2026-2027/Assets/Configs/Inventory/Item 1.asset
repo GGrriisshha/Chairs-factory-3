@@ -17,4 +17,4 @@ MonoBehaviour:
   itemDescription: "\u041F\u0440\u0438\u0432\u0435\u0442\n\u041F\u0440\u0438\u0432\u0435\u0442"
   maxStack: 60
   itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  representation3DPrefab: {fileID: 1990886267605779560, guid: 643b02a3ba0ec3c4a9ebee7307269295, type: 3}
+  representationPrefab: {fileID: 4555602207965302278, guid: 643b02a3ba0ec3c4a9ebee7307269295, type: 3}
