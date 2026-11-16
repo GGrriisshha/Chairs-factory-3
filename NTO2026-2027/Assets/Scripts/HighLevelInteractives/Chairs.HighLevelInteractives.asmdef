@@ -1,0 +1,19 @@
+{
+    "name": "Chairs.HighLevelInteractives",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2cc009ebb1388dd4eb7ceea2741d9ef6",
+        "GUID:6c9b33f4f63d46a4884c3fa3ca730537",
+        "GUID:2bc30ef849316214e8cdb96c2e6898d5",
+        "GUID:4d78301b55aa429409ede7440904d728"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

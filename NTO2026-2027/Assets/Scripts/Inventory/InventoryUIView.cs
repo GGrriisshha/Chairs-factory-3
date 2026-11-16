@@ -1,4 +1,5 @@
 ﻿using UIWindows;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Chairs.Inventory
@@ -8,17 +9,11 @@ namespace Chairs.Inventory
         private readonly InventoryConfig _config;
         private readonly ISlot[] _slots;
         
-        public InventoryUIView(UIWindowController controller, InventoryConfig config, IWindowPositionSetter positionSetter) :
+        public InventoryUIView(UIWindowController controller, InventoryConfig config, IWindowPositionSetter positionSetter, ISlot[] slots) :
             base(controller, config.UIName, positionSetter)
         {
             _config = config;
-            
-            _slots = new ISlot[config.AmountOfSlots];
-            for (var i = 0; i < config.AmountOfSlots; i++)
-                _slots[i] = new Slot();
-
-            foreach (var startItemConfig in config.Items)
-                _slots[startItemConfig.SlotIndex].SetItem(startItemConfig.Item, startItemConfig.Amount);
+            _slots = slots;
         }
 
         public override void InitContent()

@@ -7,6 +7,8 @@ namespace Chairs.Inventory
     {
         public Item Item { get; }
         public int Amount { get; }
+
+        public int GetMaxStackSize(int amount);
         
         public void RefreshInfo();
 

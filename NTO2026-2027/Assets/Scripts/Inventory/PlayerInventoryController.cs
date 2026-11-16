@@ -1,4 +1,5 @@
-﻿using UIWindows;
+﻿using Chairs.Items;
+using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,10 @@ namespace Chairs.Inventory
 {
     public class PlayerInventoryController : UIWindowController
     {
+        private static PlayerInventoryController _instance;
+        
         private readonly PlayerInventoryConfig _config;
+        private InventoryModel _model;
         private readonly Camera _camera;
 
         public static Slot PlayerSlot { get; private set; }
@@ -14,19 +18,29 @@ namespace Chairs.Inventory
         
         public PlayerInventoryController(PlayerInventoryConfig config) : base("Inventory")
         {
+            _model = new InventoryModel(config);
             _camera = Camera.main;
             _config = config;
         }
 
         protected override UIWindowView CreateView()
         {
-            var view = new InventoryUIView(this, _config, new ConstantValuePositionSetter(960, 960));
+            var view = new InventoryUIView(this, _config, new ConstantValuePositionSetter(960, 960), _model.Slots);
             view.InitContent();
             return view;
         }
 
-        public override void Opened() => PreparePlayerSlot();
-        public override void Closed() => PlayerSlot = null;
+        public override void Opened()
+        {
+            _instance = this;
+            PreparePlayerSlot();
+        }
+
+        public override void Closed()
+        {
+            PlayerSlot = null;
+            _instance = null;
+        }
 
         private void PreparePlayerSlot()
         {
@@ -92,5 +106,7 @@ namespace Chairs.Inventory
                 return;
             Object.Instantiate(PlayerSlot.Item.Representation3DPrefab, _playerSlotItemTransform);
         }
+
+        public static (Item, int)[] AddItemsToExcess(params (Item, int)[] items) => _instance._model.AddToExcess(items);
     }
 }
