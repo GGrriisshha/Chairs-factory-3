@@ -9,6 +9,6 @@ namespace Chairs.Interactives
         private void OnEnable() => OnInteracted += Log;
         private void OnDisable() => OnInteracted -= Log;
         
-        private void Log() => Debug.Log(log);
+        private void Log(int buttonId) => Debug.Log($"Message: {log}, Button: {buttonId}");
     }
 }

@@ -26,8 +26,11 @@ namespace HighLevelInteractives
         private void OnEnable() => OnInteracted += Add;
         private void OnDisable() => OnInteracted -= Add;
 
-        private void Add()
+        private void Add(int buttonId)
         {
+            if (buttonId != 0)
+                return;
+            
             var itemsToAdd = toAdd
                 .Where(c => c.Config)
                 .Select(c => (c.Config.GetItem(), Mathf.Max(1, c.Amount)))

@@ -80,14 +80,13 @@ namespace Chairs.Interactives
         
         private void UpdateInteraction()
         {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-                TryToInteract();
-        }
+            var mouseId = Mouse.current.leftButton.wasPressedThisFrame ? 0 :
+                Mouse.current.rightButton.wasPressedThisFrame ? 1 : -1;
 
-        private void TryToInteract()
-        {
-            if (RaycastInteractive(out var interactive))
-                interactive.Interact();
+            if (mouseId == -1 || !RaycastInteractive(out var interactive))
+                return;
+            
+            interactive.Interact(mouseId);
         }
 
         private bool RaycastInteractive(out Interactive interactive)

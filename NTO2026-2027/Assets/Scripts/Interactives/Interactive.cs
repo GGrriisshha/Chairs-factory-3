@@ -23,13 +23,13 @@ namespace Chairs.Interactives
 
         public bool OnScreen { get; private set; }
 
-        public event Action OnInteracted;
+        public event Action<int> OnInteracted;
         public event Action<IInteractive> ActivityUpdated;
 
         public void PointerEntered() => Outline.enabled = true;
         public void PointerExited() => Outline.enabled = false;
         
-        public void Interact() => OnInteracted?.Invoke();
+        public void Interact(int buttonId) => OnInteracted?.Invoke(buttonId);
 
         private void OnBecameVisible() => SetOnScreen(true);
         private void OnBecameInvisible() => SetOnScreen(false);
