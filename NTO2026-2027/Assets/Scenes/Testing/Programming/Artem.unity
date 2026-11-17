@@ -310,9 +310,9 @@ GameObject:
   - component: {fileID: 478183850}
   - component: {fileID: 478183849}
   - component: {fileID: 478183848}
-  - component: {fileID: 478183847}
   - component: {fileID: 478183852}
   - component: {fileID: 478183853}
+  - component: {fileID: 478183854}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -320,22 +320,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &478183847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 478183846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4cfad75e5dc74310ae3c4094ad3b108b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.DebugInteractive
-  canBeInteracted: 1
-  rootTransform: {fileID: 478183851}
-  outline: {fileID: 478183852}
-  log: 3
 --- !u!65 &478183848
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -460,6 +444,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.LineTooltipTarget
   showTooltip: 1
+--- !u!114 &478183854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478183846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24ef88e2566d4202b382095159bd651d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.InteractiveInventories::Chairs.InteractiveInventories.InteractiveInventory
+  canBeInteracted: 1
+  rootTransform: {fileID: 478183851}
+  outline: {fileID: 478183852}
+  config: {fileID: 11400000, guid: a904c5c1807b6f44ca47dc77426aaa40, type: 2}
 --- !u!1 &834339767
 GameObject:
   m_ObjectHideFlags: 0

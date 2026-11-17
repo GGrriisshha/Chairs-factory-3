@@ -2,12 +2,10 @@
 using System.Linq;
 using Chairs.Interactives;
 using Chairs.Inventory;
-using Chairs.Items;
 using Items.ScriptableObjects;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace HighLevelInteractives
+namespace Chairs.HighLevelInteractives
 {
     public class AddToInventoryInteractive : Interactive
     {
