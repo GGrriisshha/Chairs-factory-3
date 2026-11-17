@@ -18,3 +18,12 @@ MonoBehaviour:
   maxStack: 60
   itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   representationPrefab: {fileID: 4555602207965302278, guid: 643b02a3ba0ec3c4a9ebee7307269295, type: 3}
+  isPotionIngredient: 1
+  path:
+    points:
+    - {x: 0, y: 0}
+    - {x: 100, y: 0}
+    - {x: 100, y: 150}
+    - {x: 200, y: 150}
+    speed: 1
+    size: 0.01

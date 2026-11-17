@@ -13,6 +13,9 @@ namespace Items.ScriptableObjects
         
         [Header("Representation"), SerializeField] private Sprite itemIcon;
         [SerializeField] private ItemRepresentation representationPrefab;
+
+        [Header("Potion Ingredient"), SerializeField] private bool isPotionIngredient;
+        [SerializeField] private PotionPath path;
         
         public Item GetItem() =>
             new(
@@ -22,5 +25,8 @@ namespace Items.ScriptableObjects
                 itemIcon,
                 maxStack,
                 representationPrefab);
+
+        public bool IsPotionIngredient => isPotionIngredient;
+        public PotionPath Path => path;
     }
 }
