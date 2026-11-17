@@ -63,10 +63,10 @@ namespace Chairs.Items
 
         private void OnDrawGizmos()
         {
-            if (!drawGizmos)
+            if (!drawGizmos || _parent == null)
                 return;
             
-            var root = transform.position;
+            var root = _parent.position;
             var pixelSize = size * 100;
             
             Gizmos.color = Color.yellow;
@@ -77,7 +77,7 @@ namespace Chairs.Items
             Gizmos.DrawLine(root + forward + right, root + right);
             Gizmos.DrawLine(root + right, root + Vector3.zero);
             
-            if (_parent == null || _parent.childCount == 0)
+            if (_parent.childCount == 0)
                 return;
 
             Gizmos.color = Color.white;

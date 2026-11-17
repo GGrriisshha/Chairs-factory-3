@@ -17,16 +17,27 @@ namespace Items.ScriptableObjects
         [Header("Potion Ingredient"), SerializeField] private bool isPotionIngredient;
         [SerializeField] private PotionPath path;
         
+        [Header("Potion"), SerializeField] private bool isPotion;
+        [SerializeField] private Vector2 brewingCenter;
+        [SerializeField, Min(1)] private float brewingSuccessRadius = 1;
+        
         public Item GetItem() =>
             new(
                 itemId,
                 itemName,
                 itemDescription,
-                itemIcon,
                 maxStack,
-                representationPrefab);
+                itemIcon,
+                representationPrefab,
+                isPotionIngredient,
+                path,
+                isPotion,
+                brewingCenter,
+                brewingSuccessRadius);
 
+        #if UNITY_EDITOR
         public bool IsPotionIngredient => isPotionIngredient;
         public PotionPath Path => path;
+        #endif
     }
 }

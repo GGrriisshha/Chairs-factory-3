@@ -43,5 +43,6 @@ namespace Chairs.Items
 #endif
 
         public Vector2[] Points => points;
+        public float Speed => speed;
     }
 }
