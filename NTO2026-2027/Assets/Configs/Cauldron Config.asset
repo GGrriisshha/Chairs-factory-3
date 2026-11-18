@@ -18,7 +18,9 @@ MonoBehaviour:
   - min: {x: 3.9990234, y: 4.002323}
     max: {x: 496.79993, y: 44.000015}
   size: {x: 500, y: 500}
-  potions: []
+  potions:
+  - {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+  - {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
   mainUITemplate: {fileID: 9197481963319205126, guid: 7fea56d4fcb383a4592a420d572a81c9, type: 3}
   areaTemplate: {fileID: 9197481963319205126, guid: cc9c39afd6de0ac4581628861f651de0, type: 3}
   potionPathTemplate: {fileID: 0}

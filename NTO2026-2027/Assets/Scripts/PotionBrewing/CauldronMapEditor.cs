@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Chairs.Items;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -14,12 +15,16 @@ namespace Chairs.PotionBrewing
         [SerializeField] private CauldronConfig config;
         [SerializeField, Min(0)] private float size = .1f;
         [SerializeField, Min(0)] private float pointerSize = 20;
+        [SerializeField, Min(3)] private int circlesResolution = 20;
         [SerializeField] private bool drawGizmos = true;
 
         private Transform _parent;
+        private Transform _areasParent;
+        private Transform _potionsParent;
         private Transform _mapBoundsParent;
         private BoundsInfo _mapBounds;
         private readonly List<BoundsInfo> _areas = new List<BoundsInfo>();
+        private readonly List<PotionRadiusInfo> _potions = new List<PotionRadiusInfo>();
 
         private class BoundsInfo
         {
@@ -83,15 +88,52 @@ namespace Chairs.PotionBrewing
             }
         }
 
+        private class PotionRadiusInfo
+        {
+            public readonly Transform Center;
+            public readonly Transform RadiusSetter;
+
+            public static PotionRadiusInfo CreateForParent(Transform parent, string centerName)
+            {
+                var center = new GameObject(centerName).transform;
+                center.parent = parent;
+                var radiusSetter = new GameObject("Radius Setter").transform;
+                radiusSetter.parent = center;
+                
+                center.localPosition = Vector3.zero;
+                radiusSetter.localPosition = Vector3.zero;
+
+                return new PotionRadiusInfo(center, radiusSetter);
+            }
+
+            public PotionRadiusInfo(Transform center, Transform radiusSetter)
+            {
+                Center = center;
+                RadiusSetter = radiusSetter;
+            }
+
+            public float GetRadius() => RadiusSetter.localPosition.magnitude;
+            public Vector2 GetPosition() => new Vector2(Center.position.x, Center.position.z);
+        }
+
         public void Clear()
         {
             DestroyParent();
             
             _areas.Clear();
+            _potions.Clear();
 
             _parent = new GameObject("Parent").transform;
             _parent.parent = transform;
             _parent.localPosition = Vector3.zero;
+
+            _areasParent = new GameObject("Areas").transform;
+            _areasParent.parent = _parent;
+            _areasParent.localPosition = Vector3.zero;
+            
+            _potionsParent = new GameObject("Potions").transform;
+            _potionsParent.parent = _parent;
+            _potionsParent.localPosition = Vector3.zero;
             
             _mapBoundsParent = new GameObject("Map Bounds").transform;
             _mapBoundsParent.parent = _parent;
@@ -115,6 +157,7 @@ namespace Chairs.PotionBrewing
             
             config.SetSize((_mapBounds.GetMaxPos2D() - _mapBounds.GetMinPos2D()) / size);
             config.SetAreas(_areas.Select(b => b.GetBounds(size)).ToArray());
+            config.SetPotions(_potions.Select(p => (p.GetPosition() / size, p.GetRadius() / size)).ToArray());
             
             EditorUtility.SetDirty(config);
         }
@@ -132,28 +175,41 @@ namespace Chairs.PotionBrewing
             {
                 var area = config.Areas[i];
                 var parent = new GameObject($"Area {i}").transform;
-                parent.parent = _parent;
-                parent.localPosition = new Vector3(area.Center.x, 0, area.Center.y);
+                parent.parent = _areasParent;
+                parent.localPosition = new Vector3(area.Center.x, 0, area.Center.y) * size;
 
                 var bound = BoundsInfo.CreateForParent(parent);
-                bound.Corner1.position =  _parent.position + new Vector3(area.Min.x * size, 0, area.Min.y * size);
-                bound.Corner2.position =  _parent.position + new Vector3(area.Max.x * size, 0, area.Max.y * size);
+                bound.Corner1.position =  _areasParent.position + new Vector3(area.Min.x * size, 0, area.Min.y * size);
+                bound.Corner2.position =  _areasParent.position + new Vector3(area.Max.x * size, 0, area.Max.y * size);
                 
                 _areas.Add(bound);
+            }
+
+            foreach (var potion in config.Potions)
+            {
+                var potionInfo = PotionRadiusInfo.CreateForParent(_potionsParent, potion.Id);
+                potionInfo.Center.position = new Vector3(potion.BrewingCenter.x, 0, potion.BrewingCenter.y) * size;
+                potionInfo.RadiusSetter.localPosition = Vector3.forward * (potion.BrewingSuccessRadius * size);
+                
+                _potions.Add(potionInfo);
             }
         }
 
         public void UpdateAreas()
         {
             _areas.Clear();
+            _potions.Clear();
             
-            for (var i = 0; i < _parent.childCount; i++)
+            for (var i = 0; i < _areasParent.childCount; i++)
             {
-                var child = _parent.GetChild(i);
-                if (child == _mapBoundsParent)
-                    continue;
-                
+                var child = _areasParent.GetChild(i);
                 _areas.Add(new BoundsInfo(child.GetChild(0), child.GetChild(1)));
+            }
+
+            for (var i = 0; i < _potionsParent.childCount; i++)
+            {
+                var child = _potionsParent.GetChild(i);
+                _potions.Add(new PotionRadiusInfo(child.GetChild(0), child.GetChild(0).GetChild(0)));
             }
         }
         
@@ -173,15 +229,41 @@ namespace Chairs.PotionBrewing
             Gizmos.DrawLine(root + forward + right, root + right);
             Gizmos.DrawLine(root + right, root + Vector3.zero);
 
-            Gizmos.color = Color.white;
-            var center = _mapBounds.GetMinPos2D() + (_mapBounds.GetMaxPos2D() - _mapBounds.GetMinPos2D()) * .5f;
-            Gizmos.DrawWireSphere(new Vector3(center.x, 0, center.y), pointerSize * size * .5f);
+            DrawCircle(_mapBounds.GetMinPos2D() + (_mapBounds.GetMaxPos2D() - _mapBounds.GetMinPos2D()) * .5f,
+                pointerSize * .5f, Color.white);
             
             _mapBounds.DrawGizmos(Color.green);
             foreach (var area in _areas)
             {
                 area.DrawGizmos(Color.red);
             }
+
+            foreach (var potion in _potions)
+            {
+                DrawCircle(new Vector2(potion.Center.position.x, potion.Center.position.z), 5, Color.blue);
+                DrawCircle(new Vector2(potion.Center.position.x, potion.Center.position.z), potion.GetRadius() / size, Color.lightBlue);
+            }
+        }
+
+        private void DrawCircle(Vector2 center, float radius, Color color)
+        {
+            var deltaAngle = 360f / circlesResolution;
+
+            Gizmos.color = color;
+            for (var i = 0; i < circlesResolution - 1; i++)
+            {
+                var rotatedRadius1 = Quaternion.Euler(0, deltaAngle * i, 0) * Vector3.forward * radius * size;
+                var rotatedRadius2 = Quaternion.Euler(0, deltaAngle * (i + 1), 0) * Vector3.forward * radius * size;
+                var pos1 = center + new Vector2(rotatedRadius1.x, rotatedRadius1.z);
+                var pos2 = center + new Vector2(rotatedRadius2.x, rotatedRadius2.z);
+                Gizmos.DrawLine(new Vector3(pos1.x, 0, pos1.y), new Vector3(pos2.x, 0, pos2.y));
+            }
+            
+            var rotatedRadiusEnd = Quaternion.Euler(0, deltaAngle * (circlesResolution - 1), 0) * Vector3.forward * radius * size;
+            var rotatedRadiusBeginning = Vector3.forward * radius * size;
+            var posEnd = center + new Vector2(rotatedRadiusEnd.x, rotatedRadiusEnd.z);
+            var posBeginning = center + new Vector2(rotatedRadiusBeginning.x, rotatedRadiusBeginning.z);
+            Gizmos.DrawLine(new Vector3(posEnd.x, 0, posEnd.y), new Vector3(posBeginning.x, 0, posBeginning.y));
         }
 #endif
     }

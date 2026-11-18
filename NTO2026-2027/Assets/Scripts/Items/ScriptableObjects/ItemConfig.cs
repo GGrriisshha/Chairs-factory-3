@@ -38,6 +38,11 @@ namespace Items.ScriptableObjects
         #if UNITY_EDITOR
         public bool IsPotionIngredient => isPotionIngredient;
         public PotionPath Path => path;
+        public void SetPotionData(Vector2 center, float radius)
+        {
+            brewingCenter = center;
+            brewingSuccessRadius = radius;
+        }
         #endif
     }
 }

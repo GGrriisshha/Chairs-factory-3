@@ -28,6 +28,13 @@ namespace Chairs.PotionBrewing
         #if UNITY_EDITOR
         public void SetSize(Vector2 newSize) => size = newSize;
         public void SetAreas(AreaBounds[] newAreas) => areas = newAreas;
+        public void SetPotions((Vector2, float)[] info)
+        {
+            for (var i = 0; i < potions.Length; i++)
+            {
+                potions[i].SetPotionData(info[i].Item1, info[i].Item2);
+            }
+        }
 #endif
     }
 }
