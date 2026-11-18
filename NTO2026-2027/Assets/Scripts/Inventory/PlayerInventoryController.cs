@@ -3,6 +3,7 @@ using Chairs.Items;
 using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
 namespace Chairs.Inventory
@@ -29,7 +30,8 @@ namespace Chairs.Inventory
 
         protected override UIWindowView CreateView()
         {
-            var view = new InventoryUIView(this, _config, new ConstantValuePositionSetter(960, 960), _model.Slots);
+            var view = new InventoryUIView(this, _config, new ConstantValuePositionSetter(960, Screen.height - 20), _model.Slots,
+                new Translate(new Length(-50, LengthUnit.Percent), new Length(-100, LengthUnit.Percent)));
             view.InitContent();
             return view;
         }

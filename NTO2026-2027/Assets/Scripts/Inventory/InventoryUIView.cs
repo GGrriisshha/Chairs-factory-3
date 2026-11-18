@@ -8,8 +8,8 @@ namespace Chairs.Inventory
         private readonly InventoryConfig _config;
         private readonly Slot[] _slots;
         
-        public InventoryUIView(UIWindowController controller, InventoryConfig config, IWindowPositionSetter positionSetter, Slot[] slots) :
-            base(controller, config.UIName, positionSetter)
+        public InventoryUIView(UIWindowController controller, InventoryConfig config, IWindowPositionSetter positionSetter, Slot[] slots, Translate translate) :
+            base(controller, config.UIName, positionSetter, translate)
         {
             _config = config;
             _slots = slots;

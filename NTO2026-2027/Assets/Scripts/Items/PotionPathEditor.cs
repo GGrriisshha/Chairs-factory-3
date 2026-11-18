@@ -53,6 +53,8 @@ namespace Chairs.Items
                 points[i] = new Vector2(point.x, point.z);
             }
             item.Path.SetPoints(points);
+            
+            EditorUtility.SetDirty(item);
         }
         
         public void Clear()

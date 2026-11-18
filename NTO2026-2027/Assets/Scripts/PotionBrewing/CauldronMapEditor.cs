@@ -13,6 +13,7 @@ namespace Chairs.PotionBrewing
         #if UNITY_EDITOR
         [SerializeField] private CauldronConfig config;
         [SerializeField, Min(0)] private float size = .1f;
+        [SerializeField, Min(0)] private float pointerSize = 20;
         [SerializeField] private bool drawGizmos = true;
 
         private Transform _parent;
@@ -101,8 +102,10 @@ namespace Chairs.PotionBrewing
 
         private void DestroyParent()
         {
-            if (_parent != null)
-                DestroyImmediate(_parent.gameObject);
+            _parent = null;
+            if (transform.childCount == 0)
+                return;
+            DestroyImmediate(transform.GetChild(0).gameObject);
         }
 
         public void Apply()
@@ -112,6 +115,8 @@ namespace Chairs.PotionBrewing
             
             config.SetSize((_mapBounds.GetMaxPos2D() - _mapBounds.GetMinPos2D()) / size);
             config.SetAreas(_areas.Select(b => b.GetBounds(size)).ToArray());
+            
+            EditorUtility.SetDirty(config);
         }
 
         public void Scan()
@@ -167,6 +172,10 @@ namespace Chairs.PotionBrewing
             Gizmos.DrawLine(root + forward, root + forward + right);
             Gizmos.DrawLine(root + forward + right, root + right);
             Gizmos.DrawLine(root + right, root + Vector3.zero);
+
+            Gizmos.color = Color.white;
+            var center = _mapBounds.GetMinPos2D() + (_mapBounds.GetMaxPos2D() - _mapBounds.GetMinPos2D()) * .5f;
+            Gizmos.DrawWireSphere(new Vector3(center.x, 0, center.y), pointerSize * size * .5f);
             
             _mapBounds.DrawGizmos(Color.green);
             foreach (var area in _areas)
