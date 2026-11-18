@@ -19,7 +19,13 @@ namespace Chairs.Items
         public readonly Vector2 BrewingCenter;
         public readonly float BrewingSuccessRadius;
 
-        public float Sucess;
+        private int _potionQuality = 100;
+
+        public int PotionQuality
+        {
+            get => _potionQuality;
+            set => _potionQuality = Mathf.Clamp(value, 1, 100);
+        }
 
         public Item(string id, string name, string description, int maxStack, Sprite icon, ItemRepresentation representationPrefab, bool isPotionIngredient, PotionPath potionPath, bool isPotion, Vector2 brewingCenter, float brewingSuccessRadius)
         {
@@ -35,5 +41,19 @@ namespace Chairs.Items
             BrewingCenter = brewingCenter;
             BrewingSuccessRadius = brewingSuccessRadius;
         }
+
+        public Item(Item item) :
+            this(
+                item.Id,
+                item.Name,
+                item.Description,
+                item.MaxStack,
+                item.Icon,
+                item.RepresentationPrefab,
+                item.IsPotionIngredient,
+                item.PotionPath,
+                item.IsPotion,
+                item.BrewingCenter,
+                item.BrewingSuccessRadius){}
     }
 }

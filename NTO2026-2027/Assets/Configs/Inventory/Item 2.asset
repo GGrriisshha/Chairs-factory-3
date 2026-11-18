@@ -18,11 +18,16 @@ MonoBehaviour:
   maxStack: 60
   itemIcon: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   representationPrefab: {fileID: -5726572993791457698, guid: a7ed05494da599043afd84b36979b84c, type: 3}
-  isPotionIngredient: 0
+  isPotionIngredient: 1
   path:
-    points: []
+    points:
+    - {x: 0, y: 0}
+    - {x: 21.300001, y: 69.899994}
+    - {x: 78.299995, y: 67.5}
+    - {x: 92.5, y: 24.2}
+    - {x: 38.6, y: 13.9}
     speed: 1
     size: 0.01
   isPotion: 1
-  brewingCenter: {x: 0, y: 100}
-  brewingSuccessRadius: 200
+  brewingCenter: {x: 362, y: 13.5}
+  brewingSuccessRadius: 97.94617

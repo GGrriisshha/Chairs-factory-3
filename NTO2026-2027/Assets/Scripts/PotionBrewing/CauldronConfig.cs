@@ -4,6 +4,10 @@ using Items.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.UIElements;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 namespace Chairs.PotionBrewing
 {
     [CreateAssetMenu(fileName = "New Cauldron Config", menuName = "Chairs/Mechanics/Cauldron", order = 0)]
@@ -16,14 +20,12 @@ namespace Chairs.PotionBrewing
 
         [Header("UI"), SerializeField] private VisualTreeAsset mainUITemplate;
         [SerializeField] private VisualTreeAsset areaTemplate;
-        [SerializeField] private VisualTreeAsset potionPathTemplate;
 
         public AreaBounds[] Areas => areas;
         public Vector2 Size => size;
         public Item[] Potions => potions.Select(p => p.GetItem()).Where(p => p.IsPotion).ToArray();
         public VisualTreeAsset MainUITemplate => mainUITemplate;
         public VisualTreeAsset AreaTemplate => areaTemplate;
-        public VisualTreeAsset PotionPathTemplate => potionPathTemplate;
         
         #if UNITY_EDITOR
         public void SetSize(Vector2 newSize) => size = newSize;
@@ -33,6 +35,14 @@ namespace Chairs.PotionBrewing
             for (var i = 0; i < potions.Length; i++)
             {
                 potions[i].SetPotionData(info[i].Item1, info[i].Item2);
+            }
+        }
+
+        public void SetPotionsDirty()
+        {
+            foreach (var potionConfig in potions)
+            {
+                EditorUtility.SetDirty(potionConfig);
             }
         }
 #endif

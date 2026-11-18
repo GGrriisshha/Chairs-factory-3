@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
 
 namespace UIWindows
 {
@@ -24,8 +27,12 @@ namespace UIWindows
             if (_instance == null)
                 throw new Exception();
 
-            foreach (var windowController in _instance._model.Controllers)
+            var controllersToUpdate = new List<UIWindowController>(_instance._model.Controllers);
+            foreach (var windowController in controllersToUpdate.Where(windowController => 
+                         _instance._model.Controllers.Contains(windowController)))
+            {
                 windowController.Update();
+            }
         }
 
         public static UIWindowController OpenWindow(UIWindowController controller)
