@@ -162,25 +162,27 @@ namespace Chairs.PotionBrewing
                 Finish(true);
         }
 
-        public void ConfirmFinish()
+        public Item ConfirmFinish()
         {
-            Finish(false);
+            return Finish(false);
         }
 
-        private void Finish(bool lost)
+        private Item Finish(bool lost)
         {
+            Item potion = null;
             if (lost)
             {
                 Debug.Log("You lost!");
             }
             else
-            {
-                var potion = CheckForPotions();
+            { 
+                potion = CheckForPotions();
                 Debug.Log(potion == null
                     ? "You did not brew a potion!"
                     : $"You brewed {potion.Name} ({potion.PotionQuality}% Quality)!");
             }
             UIWindowsParentController.CloseWindow("cauldron-ui");
+            return potion;
         }
 
         private Item CheckForPotions()

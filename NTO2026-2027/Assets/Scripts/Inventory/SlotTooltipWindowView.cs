@@ -43,6 +43,23 @@ namespace Chairs.Inventory
             Title = $"{_slot.Item.Name}({_slot.Amount})";
             _descriptionLabel.text = _slot.Item.Description;
             _iconImage.sprite = _slot.Item.Icon;
+            
+            RedrawPotionIngredient();
+            RedrawPotion();
+        }
+
+        private void RedrawPotionIngredient()
+        {
+            if (!_slot.Item.IsPotionIngredient)
+                return;
+            _descriptionLabel.text += "\nИнгредиент для зелий.";
+        }
+        
+        private void RedrawPotion()
+        {
+            if (!_slot.Item.IsPotion)
+                return;
+            _descriptionLabel.text += $"\nЗелье (Качество: {_slot.Item.PotionQuality}%).";
         }
     }
 }

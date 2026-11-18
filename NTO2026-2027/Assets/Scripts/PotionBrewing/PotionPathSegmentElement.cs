@@ -43,8 +43,7 @@ namespace Chairs.PotionBrewing
 
         private void SetupElements()
         {
-            _progressElement.style.translate = ActualStart;
-            _suggestionElement.style.translate = ActualCurrent;
+            SetElementsPosition();
 
             var angle = GetAngle();
             _progressElement.style.rotate = Quaternion.Euler(0, 0, angle);
@@ -52,6 +51,12 @@ namespace Chairs.PotionBrewing
             
             SetElementsSize();
         }
+
+        private void SetElementsPosition()
+        {
+            _progressElement.style.translate = ActualStart;
+            _suggestionElement.style.translate = ActualCurrent;
+        }        
 
         private void SetElementsSize()
         {
@@ -104,6 +109,7 @@ namespace Chairs.PotionBrewing
             
             _progress = Mathf.Clamp(newProgress, 0,1);
             SetElementsSize();
+            SetElementsPosition();
 
             return excess;
         }

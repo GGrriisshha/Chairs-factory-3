@@ -1,5 +1,6 @@
 ﻿using Chairs.Interactives;
 using Chairs.Inventory;
+using Chairs.Items;
 using UIWindows;
 using UnityEngine;
 
@@ -8,6 +9,9 @@ namespace Chairs.PotionBrewing
     public class CauldronInteractive : Interactive
     {
         [SerializeField] private CauldronConfig config;
+        [SerializeField] private MovingTool.MovingTool movingTool;
+
+        public Item PotionInside;
         
         private void OnEnable() => OnWasPressed += Interacted;
         private void OnDisable()
@@ -20,7 +24,14 @@ namespace Chairs.PotionBrewing
         {
             if (!CauldronUIController.IsOpen)
             {
-                UIWindowsParentController.OpenWindow(new CauldronUIController(config));
+                if (PotionInside == null)
+                {
+                    UIWindowsParentController.OpenWindow(new CauldronUIController(config, movingTool));
+                }
+                else if (PlayerInventoryController.AddItemsToExcess((PotionInside, 1)).Length == 0)
+                {
+                    PotionInside = null;
+                }
                 return;
             }
 
@@ -29,11 +40,13 @@ namespace Chairs.PotionBrewing
                 var toAdd = mouseId == 0 ? PlayerInventoryController.PlayerSlot.Amount : 1;
                 CauldronUIController.AddItems(PlayerInventoryController.PlayerSlot.Item, toAdd);
                 PlayerInventoryController.PlayerSlot.SetItem(PlayerInventoryController.PlayerSlot.Item, PlayerInventoryController.PlayerSlot.Amount - toAdd);
+                return;
             }
 
             if (PlayerInventoryController.PlayerSlot.Item == null)
             {
-                CauldronUIController.ConfirmFinish();
+                PotionInside = CauldronUIController.ConfirmFinish();
+                return;
             }
         }
     }

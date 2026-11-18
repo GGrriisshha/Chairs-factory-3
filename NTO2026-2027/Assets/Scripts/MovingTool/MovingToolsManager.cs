@@ -33,18 +33,19 @@ namespace Chairs.MovingTool
                 var hitWithPlane = HitWithPlane();
                 if (hitWithPlane != Vector3.up * 1000)
                 {
-                    _currentTool.Target.position = hitWithPlane + _planeLocalHitPoint;
+                    var positionToSet = hitWithPlane + _planeLocalHitPoint;
 
-                    var localCenterPosition = _currentTool.Target.position - _currentTool.Center.position;
+                    var localCenterPosition = positionToSet - _currentTool.Center.position;
                     if (localCenterPosition.magnitude > _currentTool.MaxDistance)
-                        _currentTool.Target.position = _currentTool.Center.position +
+                        positionToSet = _currentTool.Center.position +
                                                        localCenterPosition.normalized * _currentTool.MaxDistance;
 
-                    _currentTool.Target.up = -(_currentTool.RotationTarget.position - _currentTool.Target.position).normalized;
+                    _currentTool.Target.up = -(_currentTool.RotationTarget.position - positionToSet).normalized;
                     
-                    var deltaPosition = hitWithPlane + _planeLocalHitPoint - _currentTool.Target.position;
+                    var delta = positionToSet - _currentTool.Target.position;
+                    _currentTool.Target.position = positionToSet;
                     
-                    _currentTool.Change(deltaPosition.magnitude);
+                    _currentTool.Change(delta.magnitude);
                 }
             }
 
