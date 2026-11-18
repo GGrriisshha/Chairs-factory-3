@@ -9,14 +9,14 @@ namespace Chairs.PotionBrewing
     {
         [SerializeField] private CauldronConfig config;
         
-        private void OnEnable() => OnInteracted += Interacted;
+        private void OnEnable() => OnWasPressed += Interacted;
         private void OnDisable()
         {
-            OnInteracted -= Interacted;
+            OnWasPressed -= Interacted;
             CauldronUIController.DeleteInstance();
         }
 
-        private void Interacted(int mouseId)
+        private void Interacted(int mouseId, RaycastHit hit)
         {
             if (!CauldronUIController.IsOpen)
             {
