@@ -54,7 +54,7 @@ namespace Chairs.Visiters
         private BuyerVisiterPurchaseSetting GetRandomPurchase()
         {
             var parts = purchases.Sum(p => p.ChancePart);
-            var random = Random.Range(0, parts);
+            var random = Random.Range(0, parts + 1);
             var start = 0;
             foreach (var purchase in purchases)
             {

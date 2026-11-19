@@ -127,5 +127,48 @@ namespace Chairs.Inventory
         {
             return (from slot in Slots where predicate(slot.Item) select slot.Item).FirstOrDefault();
         }
+
+        public bool HasSpaceForItems((Item, int)[] items)
+        {
+            foreach (var (item, amount) in items)
+            {
+                if (item == null || amount <= 0)
+                    throw new Exception();
+
+                var remainingAmount = amount;
+
+                foreach (var slot in Slots)
+                {
+                    if (slot.Item == null || slot.Item.Id != item.Id)
+                        continue;
+
+                    var toAdd = Mathf.Min(remainingAmount, slot.GetMaxStackSize(item.MaxStack) - slot.Amount);
+                    remainingAmount -= toAdd;
+
+                    if (remainingAmount == 0)
+                        break;
+                }
+
+                if (remainingAmount == 0)
+                    continue;
+
+                foreach (var slot in Slots)
+                {
+                    if (slot.Item != null)
+                        continue;
+
+                    var toAdd = Mathf.Min(remainingAmount, slot.GetMaxStackSize(item.MaxStack));
+                    remainingAmount -= toAdd;
+
+                    if (remainingAmount == 0)
+                        break;
+                }
+
+                if (remainingAmount > 0)
+                    return false;
+            }
+
+            return true;
+        }
     }
 }

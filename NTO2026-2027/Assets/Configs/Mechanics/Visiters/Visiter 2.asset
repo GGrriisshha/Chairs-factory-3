@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Visiter 2
   m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.TestVisiterConfig
   spawnPart: 1
+  minReputationToSpawn: -20
+  maxReputationToSpawn: 20
   visiterName: "\u041F\u043E\u0441\u0435\u0442\u0438\u0442\u0435\u043B\u044C 2"
   visiterPrefab: {fileID: 1461451453404772053, guid: 5e014a7f522e0c649ac60720a9a0a6f7, type: 3}
   startDialogues:

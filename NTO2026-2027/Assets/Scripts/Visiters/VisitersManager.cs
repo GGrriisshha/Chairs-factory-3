@@ -79,7 +79,7 @@ namespace Chairs.Visiters
         {
             var possibleConfigs = GetPossibleVisiterConfigs();
             var parts = possibleConfigs.Sum(c => c.SpawnPart);
-            var random = Random.Range(0, parts);
+            var random = Random.Range(0, parts + 1);
             var previousSum = 0;
             foreach (var config in possibleConfigs)
             {

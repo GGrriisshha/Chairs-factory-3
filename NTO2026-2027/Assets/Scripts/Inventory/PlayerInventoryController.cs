@@ -116,5 +116,6 @@ namespace Chairs.Inventory
         public static (Item, int)[] AddItemsToExcess(params (Item, int)[] items) => _instance._model.AddToExcess(items);
         public static (Item, int)[] RemoveItems(params (Item, int)[] items) => _instance._model.RemoveItems(items);
         public static Item GetFirst(Predicate<Item> predicate) => _instance._model.GetFirst(predicate);
+        public static bool HasSpaceForItems(params (Item, int)[] items) => _instance._model.HasSpaceForItems(items);
     }
 }

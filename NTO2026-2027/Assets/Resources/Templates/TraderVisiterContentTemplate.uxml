@@ -1,0 +1,7 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="parent" style="flex-grow: 1;">
+        <ui:VisualElement name="content" style="flex-grow: 1; flex-direction: row; justify-content: space-between;"/>
+        <ui:Label text="Label" name="sum" style="-unity-text-align: middle-center; color: rgb(204, 204, 204);"/>
+        <ui:Button text="Подтвердить" name="confirm"/>
+    </ui:VisualElement>
+</ui:UXML>
