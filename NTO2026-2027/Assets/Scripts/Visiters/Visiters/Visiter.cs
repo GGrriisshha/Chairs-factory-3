@@ -1,4 +1,5 @@
-﻿using UIWindows;
+﻿using Chairs.Dialogues;
+using UIWindows;
 
 namespace Chairs.Visiters
 {

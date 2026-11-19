@@ -2,17 +2,19 @@
 using System.Linq;
 using UnityEngine;
 
-namespace Chairs.Visiters
+namespace Chairs.Dialogues
 {
-    [CreateAssetMenu(fileName = "New Dialogue", menuName = "Chairs/Mechanics/Visiters/Dialogue", order = 0)]
+    [CreateAssetMenu(fileName = "New Dialogue", menuName = "Chairs/Mechanics/Dialogue", order = 0)]
     public class DialogueConfig : ScriptableObject
     {
         [Serializable]
         protected class DialoguePhrase
         {
+            [SerializeField] private string phraseTitle;
             [SerializeField] private string phraseText;
             [SerializeField, Min(0)] private float characterDuration;
 
+            public string PhraseTitle => phraseTitle;
             public string PhraseText => phraseText;
             public float CharacterDuration => characterDuration;
         }
@@ -20,6 +22,6 @@ namespace Chairs.Visiters
         [SerializeField] private DialoguePhrase[] phrases;
         
         public Dialogue Dialogue =>
-            new (phrases.Select(p => (p.PhraseText, p.CharacterDuration)).ToArray());
+            new (phrases.Select(p => (p.PhraseTitle, p.PhraseText, p.CharacterDuration)).ToArray());
     }
 }

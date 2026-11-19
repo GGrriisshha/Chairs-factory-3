@@ -148,6 +148,7 @@ namespace Chairs.PotionBrewing
             PointerPosition = currentElement.GetCurrentPosition();
 
             CheckForAreas();
+            CheckForZoneLeaving();
             
             if (excess < 0 || _path.Count < _currentPathMovingIndex + 2)
                 return;
@@ -159,6 +160,13 @@ namespace Chairs.PotionBrewing
         private void CheckForAreas()
         {
             if (_config.Areas.ToList().Exists(a => a.IsInside(PointerPosition + _config.Size * .5f)))
+                Finish(true);
+        }
+
+        private void CheckForZoneLeaving()
+        {
+            if (Mathf.Abs(PointerPosition.x) > _config.Size.x * .5f ||
+                Mathf.Abs(PointerPosition.y) > _config.Size.y * .5f)
                 Finish(true);
         }
 

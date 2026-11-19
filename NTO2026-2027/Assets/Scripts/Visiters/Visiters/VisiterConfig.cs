@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Chairs.Dialogues;
+using UnityEngine;
 
 namespace Chairs.Visiters
 {

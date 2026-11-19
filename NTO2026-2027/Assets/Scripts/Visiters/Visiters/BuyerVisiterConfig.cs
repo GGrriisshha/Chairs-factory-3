@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Chairs.Dialogues;
 using Items.ScriptableObjects;
 using UnityEngine;
 using Random = UnityEngine.Random;

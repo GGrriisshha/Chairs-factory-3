@@ -1,4 +1,5 @@
-﻿using Chairs.Visiters.VisitersLogic;
+﻿using Chairs.Dialogues;
+using Chairs.Visiters.VisitersLogic;
 using UIWindows;
 using UnityEngine;
 
@@ -60,17 +61,12 @@ namespace Chairs.Visiters
                 VisitersManager.Coins += coinReward;
                 VisitersManager.Reputation += reputationReward;
                 EndDialogue = _dialogueOnSuccess;
-                
-                Debug.Log($"You sell {_purchase.Potion.GetItem().Name} for {coinReward} coins and {reputationReward} reputation.");
             }
             else
             {
                 VisitersManager.Reputation += _baseReputationOnFailure;
                 EndDialogue = _dialogueOnFailure;
-                
-                Debug.Log($"You failed to sell {_purchase.Potion.GetItem().Name} and lost {_baseReputationOnFailure} reputation.");
             }
-            Debug.Log($"Current coins: {VisitersManager.Coins} | Current reputation: {VisitersManager.Reputation}");
 
             _confirmed = true;
         }

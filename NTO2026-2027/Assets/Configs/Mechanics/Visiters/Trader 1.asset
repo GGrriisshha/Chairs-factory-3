@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d346d2d4ac74ef38cd77f4f880bc932, type: 3}
   m_Name: Trader 1
   m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.TraderVisiterConfig
-  spawnPart: 2
+  spawnPart: 5
   minReputationToSpawn: -1000
   maxReputationToSpawn: 1000
   visiterName: "\u041F\u0440\u043E\u0434\u0430\u0432\u0435\u0446 1"
@@ -34,8 +34,8 @@ MonoBehaviour:
     maxAmount: 5
     minPrice: 2
     maxPrice: 4
-  minTradesAmount: 2
-  maxTradesAmount: 2
+  minTradesAmount: 1
+  maxTradesAmount: 1
   tradeSuccessfulDialogues:
   - {fileID: 11400000, guid: 394c13248ee4c4d4fb976e0bed940d71, type: 2}
   tradeFailedDialogues:

@@ -2,21 +2,23 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Chairs.Visiters
+namespace Chairs.Dialogues
 {
-    public class VisiterDialogueUIView : UIWindowView
+    public class DialogueUIView : UIWindowView
     {
-        private readonly VisiterDialogueUIController _controller;
-        
+        private readonly DialogueUIController _controller;
+        private readonly string _defaultTitle;
+
         private int _currentTagPosition;
         private string _phrase;
 
         private Label _phraseLabel;
         
-        public VisiterDialogueUIView(VisiterDialogueUIController controller, string visiterName, TransformFollowable followingTransform) :
-            base(controller, visiterName, new FollowPositionSetter(followingTransform))
+        public DialogueUIView(DialogueUIController controller, string defaultTitle, IWindowPositionSetter setter) :
+            base(controller, defaultTitle, setter)
         {
             _controller = controller;
+            _defaultTitle = defaultTitle;
         }
 
         public override void InitContent()
@@ -30,6 +32,11 @@ namespace Chairs.Visiters
                 if (e.button == 0)
                     _controller.TryToMove();
             });
+        }
+
+        public void SetTitle(string title)
+        {
+            Title = string.IsNullOrWhiteSpace(title) ? _defaultTitle : title;
         }
 
         public void SetPhrase(string phrase)

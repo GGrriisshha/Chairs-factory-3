@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using NUnit.Framework;
+using Chairs.Dialogues;
 using UIWindows;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -60,7 +60,7 @@ namespace Chairs.Visiters
 
         private void OnDisable()
         {
-            VisiterDialogueUIController.SetClosed();
+            DialogueUIController.SetClosed();
             _instance = null;
         }
 
@@ -180,10 +180,10 @@ namespace Chairs.Visiters
 
         private void UpdateDialogue(Dialogue dialogue, VisiterState endState)
         {
-            if (!VisiterDialogueUIController.IsOpened)
+            if (!DialogueUIController.IsOpened)
             {
-                UIWindowsParentController.OpenWindow(new VisiterDialogueUIController(CurrentVisiter.Name,
-                    visitersWindowsFollowable, dialogue, () => CurrentVisiterState = endState));
+                UIWindowsParentController.OpenWindow(new DialogueUIController("visiter-dialogue", CurrentVisiter.Name,
+                    new FollowPositionSetter(visitersWindowsFollowable), dialogue, () => CurrentVisiterState = endState));
             }
         }
 

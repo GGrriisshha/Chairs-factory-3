@@ -2,25 +2,27 @@
 using UIWindows;
 using UnityEngine;
 
-namespace Chairs.Visiters
+namespace Chairs.Dialogues
 {
-    public class VisiterDialogueUIController : UIWindowController
+    public class DialogueUIController : UIWindowController
     {
         public static bool IsOpened { get; private set; }
-        
-        private readonly string _visiterName;
-        private readonly TransformFollowable _followable;
+
+        private readonly string _windowId;
+        private readonly string _defaultTitle;
+        private readonly IWindowPositionSetter _positionSetter;
         private readonly Dialogue _dialogue;
         private readonly Action _dialogueEnded;
 
-        private VisiterDialogueUIView _view;
+        private DialogueUIView _view;
         private float _timeSinceStart;
         private bool _canBeMoved;
 
-        public VisiterDialogueUIController(string visiterName, TransformFollowable followable, Dialogue dialogue, Action dialogueEnded) : base("visiter-dialogue")
+        public DialogueUIController(string windowId, string defaultTitle, IWindowPositionSetter positionSetter, Dialogue dialogue, Action dialogueEnded) : base(windowId)
         {
-            _visiterName = visiterName;
-            _followable = followable;
+            _windowId = windowId;
+            _defaultTitle = defaultTitle;
+            _positionSetter = positionSetter;
             _dialogue = dialogue;
             _dialogueEnded = dialogueEnded;
         }
@@ -47,8 +49,9 @@ namespace Chairs.Visiters
 
         protected override UIWindowView CreateView()
         {
-            _view = new VisiterDialogueUIView(this, _visiterName, _followable);
+            _view = new DialogueUIView(this, _defaultTitle, _positionSetter);
             _view.InitContent();
+            _view.SetTitle(_dialogue.GetCurrentTitle());
             _view.SetPhrase(_dialogue.GetCurrentPhrase());
             return _view;
         }
@@ -61,10 +64,11 @@ namespace Chairs.Visiters
             if (_dialogue.MoveToNextPhrase())
             {
                 _dialogueEnded?.Invoke();
-                UIWindowsParentController.CloseWindow("visiter-dialogue");
+                UIWindowsParentController.CloseWindow(_windowId);
                 return;
             }
             
+            _view.SetTitle(_dialogue.GetCurrentTitle());
             _view.SetPhrase(_dialogue.GetCurrentPhrase());
             _timeSinceStart = 0;
             _canBeMoved = false;

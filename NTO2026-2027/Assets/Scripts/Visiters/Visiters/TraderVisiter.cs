@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Chairs.Dialogues;
 using Chairs.Inventory;
 using Chairs.Items;
 using Chairs.Visiters.VisitersLogic;

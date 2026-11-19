@@ -52,14 +52,14 @@ namespace Chairs.Inventory
         {
             if (!_slot.Item.IsPotionIngredient)
                 return;
-            _descriptionLabel.text += "\nИнгредиент для зелий.";
+            _descriptionLabel.text += "\n<color=yellow>Ингредиент для зелий.</color>";
         }
         
         private void RedrawPotion()
         {
             if (!_slot.Item.IsPotion)
                 return;
-            _descriptionLabel.text += $"\nЗелье (Качество: {_slot.Item.PotionQuality}%).";
+            _descriptionLabel.text += $"\n<color=yellow>Зелье (Качество: {_slot.Item.PotionQuality}%).</color>";
         }
     }
 }
