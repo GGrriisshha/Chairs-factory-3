@@ -1,18 +1,31 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace CameraControl
 {
     public class EdgeCameraLookManager : MonoBehaviour
     {
         [SerializeField, Min(1f)] private float edgeSize = 50f;
-        [SerializeField, Min(0f)] private float rotationSpeed = 90f;
+        [SerializeField, Min(0f)] private float minRotationSpeed = 20f;
+
+        [SerializeField, Min(0f)]
+        [FormerlySerializedAs("rotationSpeed")]
+        private float maxRotationSpeed = 180f;
+
+        [SerializeField, Min(0.01f)] private float rotationSmoothing = 8f;
 
         private EdgeCameraLookController _controller;
 
         private void Awake()
         {
-            _controller = new EdgeCameraLookController(edgeSize, rotationSpeed);
+            _controller = new EdgeCameraLookController(
+                edgeSize, minRotationSpeed, maxRotationSpeed, rotationSmoothing);
+        }
+
+        private void OnDisable()
+        {
+            _controller?.ResetSpeed();
         }
 
         private void Update()

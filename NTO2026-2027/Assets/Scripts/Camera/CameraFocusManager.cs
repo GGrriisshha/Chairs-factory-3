@@ -12,6 +12,7 @@ namespace CameraControl
         [SerializeField] private float maxRayDistance = 1000f;
 
         private CameraFocusController _controller;
+        private CameraFocusTarget _focusedTarget;
         private Vector3 _homePosition;
         private Quaternion _homeRotation;
         private bool _hasHome;
@@ -37,12 +38,6 @@ namespace CameraControl
 
         private void HandleInput()
         {
-            if (WasEscapePressed())
-            {
-                TryReturn();
-                return;
-            }
-
             if (WasClickPressed())
                 TryFocus();
         }
@@ -60,6 +55,12 @@ namespace CameraControl
             if (target == null || target.CameraPoint == null)
                 return;
 
+            if (target == _focusedTarget)
+            {
+                TryReturn();
+                return;
+            }
+
             if (!_hasHome)
             {
                 _homePosition = targetCamera.transform.position;
@@ -67,6 +68,7 @@ namespace CameraControl
                 _hasHome = true;
             }
 
+            _focusedTarget = target;
             _controller.Focus(targetCamera.transform.position, targetCamera.transform.rotation, target.CameraPoint);
             SetEdgeLookEnabled(false);
         }
@@ -76,6 +78,7 @@ namespace CameraControl
             if (!_hasHome)
                 return;
 
+            _focusedTarget = null;
             _controller.Return(targetCamera.transform.position, targetCamera.transform.rotation, _homePosition, _homeRotation);
         }
 
@@ -95,14 +98,6 @@ namespace CameraControl
         {
             if (edgeLookManager != null)
                 edgeLookManager.enabled = enabled;
-        }
-
-        private static bool WasEscapePressed()
-        {
-            if (Keyboard.current != null)
-                return Keyboard.current.escapeKey.wasPressedThisFrame;
-
-            return Input.GetKeyDown(KeyCode.Escape);
         }
 
         private static bool WasClickPressed()
