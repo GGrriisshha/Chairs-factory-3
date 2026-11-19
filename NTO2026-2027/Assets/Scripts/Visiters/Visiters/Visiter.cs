@@ -1,10 +1,12 @@
-﻿namespace Chairs.Visiters
+﻿using UIWindows;
+
+namespace Chairs.Visiters
 {
     public abstract class Visiter
     {
         public readonly string Name;
-        public readonly Dialogue StartDialogue;
-        public readonly Dialogue EndDialogue;
+        public Dialogue StartDialogue { get; protected set; }
+        public Dialogue EndDialogue { get; protected set; }
 
         protected Visiter(string name, Dialogue startDialogue, Dialogue endDialogue)
         {
@@ -15,7 +17,7 @@
 
         public virtual void EnteredState(VisiterState state){}
         
-        public abstract void LogicStateBegan();
+        public abstract void LogicStateBegan(TransformFollowable uiTransformFollowable);
         public abstract bool CanBeginEndState();
         public abstract void LogicStateEnded();
     }

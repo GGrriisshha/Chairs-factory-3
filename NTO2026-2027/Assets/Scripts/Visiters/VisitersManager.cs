@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework;
 using UIWindows;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -8,6 +10,8 @@ namespace Chairs.Visiters
 {
     public class VisitersManager : MonoBehaviour
     {
+        private static VisitersManager _instance;
+        
         [Header("Coming"), SerializeField] private Transform startPoint;
         [SerializeField] private Transform logicPoint;
         [SerializeField] private Transform goingAwayPoint;
@@ -18,8 +22,10 @@ namespace Chairs.Visiters
         [Header("Visiters"), SerializeField] private VisiterConfig[] configs;
         [SerializeField] private TransformFollowable visitersWindowsFollowable;
 
-        private int _spawnParts;
-        
+        [Header("Resources"), SerializeField, Min(0)] private int coins = 100;
+        [SerializeField] private int reputation;
+
+        private bool _logicStateBegan;
         private VisiterConfig _currentVisiterConfig;
         public static Visiter CurrentVisiter { get; private set; }
         private static VisiterState _currentVisiterState;
@@ -34,15 +40,28 @@ namespace Chairs.Visiters
             }
         }
 
+        public static int Coins
+        {
+            get => _instance.coins;
+            set => _instance.coins = Mathf.Max(0, value);
+        }
+
+        public static int Reputation
+        {
+            get => _instance.reputation;
+            set => _instance.reputation = value;
+        }
+
         private void Start()
         {
-            _spawnParts = configs.Sum(x => x.SpawnPart);
+            _instance = this;
             ChooseNextVisiter();
         }
 
         private void OnDisable()
         {
             VisiterDialogueUIController.SetClosed();
+            _instance = null;
         }
 
         private void ChooseNextVisiter()
@@ -58,16 +77,46 @@ namespace Chairs.Visiters
         
         private VisiterConfig GetRandomVisiterConfig()
         {
-            var random = Random.Range(0, _spawnParts + 1);
+            var possibleConfigs = GetPossibleVisiterConfigs();
+            var parts = possibleConfigs.Sum(c => c.SpawnPart);
+            var random = Random.Range(0, parts);
             var previousSum = 0;
-            foreach (var config in configs)
+            foreach (var config in possibleConfigs)
             {
                 if (random <= config.SpawnPart + previousSum)
                     return config;
                 previousSum += config.SpawnPart;
             }
 
-            return configs[0];
+            return possibleConfigs[0];
+        }
+
+        private VisiterConfig[] GetPossibleVisiterConfigs()
+        {
+            var possibleConfigs = new List<VisiterConfig>();
+            var minReputation = int.MaxValue;
+            var maxReputation = int.MinValue;
+            VisiterConfig minReputationConfig = null;
+            VisiterConfig maxReputationConfig = null;
+            
+            foreach (var config in configs)
+            {
+                if (config.MinReputationToSpawn <= Reputation && config.MaxReputationToSpawn >= Reputation)
+                    possibleConfigs.Add(config);
+                else if (config.MinReputationToSpawn < minReputation)
+                {
+                    minReputation = config.MinReputationToSpawn;
+                    minReputationConfig = config;
+                }
+                else if (config.MaxReputationToSpawn > maxReputation)
+                {
+                    maxReputation = config.MaxReputationToSpawn;
+                    maxReputationConfig = config;
+                }
+            }
+
+            if (possibleConfigs.Count > 0) return possibleConfigs.ToArray();
+            return Reputation > maxReputation ? new [] { maxReputationConfig } : new [] { minReputationConfig };
         }
 
         private void ClearPreviousVisiter()
@@ -137,10 +186,21 @@ namespace Chairs.Visiters
                     visitersWindowsFollowable, dialogue, () => CurrentVisiterState = endState));
             }
         }
-        
+
         private void UpdateLogic()
         {
-            CurrentVisiterState = VisiterState.EndDialogue;
+            if (!_logicStateBegan)
+            {
+                CurrentVisiter.LogicStateBegan(visitersWindowsFollowable);
+                _logicStateBegan = true;
+            }
+
+            if (CurrentVisiter.CanBeginEndState())
+            {
+                CurrentVisiter.LogicStateEnded();
+                _logicStateBegan = false;
+                CurrentVisiterState = VisiterState.EndDialogue;
+            }
         }
     }
 }

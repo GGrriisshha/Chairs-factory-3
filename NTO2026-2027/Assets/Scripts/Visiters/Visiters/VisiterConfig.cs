@@ -5,6 +5,8 @@ namespace Chairs.Visiters
     public abstract class VisiterConfig : ScriptableObject
     {
         [Header("Generation"), SerializeField, Min(1)] private int spawnPart = 1;
+        [SerializeField] private int minReputationToSpawn;
+        [SerializeField] private int maxReputationToSpawn;
         
         [Header("General"), SerializeField] protected string visiterName;
         [SerializeField] private Transform visiterPrefab;
@@ -16,11 +18,13 @@ namespace Chairs.Visiters
 
         public int SpawnPart => spawnPart;
         public Transform VisiterPrefab => visiterPrefab;
+        public int MinReputationToSpawn => minReputationToSpawn;
+        public int MaxReputationToSpawn => maxReputationToSpawn;
 
         protected Dialogue GetRandomStartDialogue() => GetRandomDialogue(startDialogues);
         protected Dialogue GetRandomEndDialogue() => GetRandomDialogue(endDialogues);
         
-        private Dialogue GetRandomDialogue(DialogueConfig[] configs) =>
+        protected Dialogue GetRandomDialogue(DialogueConfig[] configs) =>
             configs[Random.Range(0, configs.Length)].Dialogue;
     }
 }

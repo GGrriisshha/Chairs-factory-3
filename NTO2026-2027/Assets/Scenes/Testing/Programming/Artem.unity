@@ -1643,7 +1643,10 @@ MonoBehaviour:
   configs:
   - {fileID: 11400000, guid: c2015c6055ca3084ab14ce3e5cd40d6d, type: 2}
   - {fileID: 11400000, guid: cbe9b8cb900606c4985e1514adc1014d, type: 2}
+  - {fileID: 11400000, guid: d4934e2a277ad124a9bcb2c6902123df, type: 2}
   visitersWindowsFollowable: {fileID: 874084235}
+  coins: 100
+  reputation: 0
 --- !u!4 &1477113912
 Transform:
   m_ObjectHideFlags: 0
@@ -2120,7 +2123,7 @@ Transform:
   m_GameObject: {fileID: 2062325908}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.02, y: 0, z: -7.22}
+  m_LocalPosition: {x: -2.02, y: 1, z: -7.22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
