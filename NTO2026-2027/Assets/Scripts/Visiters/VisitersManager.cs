@@ -43,13 +43,21 @@ namespace Chairs.Visiters
         public static int Coins
         {
             get => _instance.coins;
-            set => _instance.coins = Mathf.Max(0, value);
+            set
+            {
+                _instance.coins = Mathf.Max(0, value);
+                Debug.Log($"Coins set to {_instance.coins}");
+            }
         }
 
         public static int Reputation
         {
             get => _instance.reputation;
-            set => _instance.reputation = value;
+            set
+            {
+                _instance.reputation = value;
+                Debug.Log($"Reputation set to {_instance.reputation}");
+            }
         }
 
         private void Start()
