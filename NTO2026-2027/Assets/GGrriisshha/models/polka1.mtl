@@ -1,0 +1,12 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Stylized_Weathered_Wood_Bark.004
+Ns 9.999992
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd C:/Users/GGrriisshha/Downloads/New Folder/stylized_Bark_004_Base_Color1.jpg
+map_Ke C:/Users/GGrriisshha/Downloads/New Folder/stylized_Bark_004_Base_Color1.jpg
