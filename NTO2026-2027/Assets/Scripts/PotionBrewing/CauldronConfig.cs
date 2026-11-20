@@ -26,8 +26,8 @@ namespace Chairs.PotionBrewing
         public Item[] Potions => potions.Select(p => p.GetItem()).Where(p => p.IsPotion).ToArray();
         public VisualTreeAsset MainUITemplate => mainUITemplate;
         public VisualTreeAsset AreaTemplate => areaTemplate;
-        
-        #if UNITY_EDITOR
+
+#if UNITY_EDITOR
         public void SetSize(Vector2 newSize) => size = newSize;
         public void SetAreas(AreaBounds[] newAreas) => areas = newAreas;
         public void SetPotions((Vector2, float)[] info)

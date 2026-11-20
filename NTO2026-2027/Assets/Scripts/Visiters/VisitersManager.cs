@@ -45,8 +45,10 @@ namespace Chairs.Visiters
             get => _instance.coins;
             set
             {
-                _instance.coins = Mathf.Max(0, value);
-                Debug.Log($"Coins set to {_instance.coins}");
+                var coinsToSet = Mathf.Max(0, value);
+                var delta = coinsToSet - _instance.coins;
+                _instance.coins = coinsToSet;
+                Debug.Log($"Coins set to {coinsToSet} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
             }
         }
 
@@ -55,8 +57,9 @@ namespace Chairs.Visiters
             get => _instance.reputation;
             set
             {
+                var delta = value - _instance.reputation;
                 _instance.reputation = value;
-                Debug.Log($"Reputation set to {_instance.reputation}");
+                Debug.Log($"Reputation set to {value} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
             }
         }
 

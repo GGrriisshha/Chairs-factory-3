@@ -119,6 +119,98 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &160081897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 160081898}
+  - component: {fileID: 160081901}
+  - component: {fileID: 160081900}
+  - component: {fileID: 160081899}
+  m_Layer: 0
+  m_Name: Moving Tool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &160081898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160081897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5116696182925310152}
+  m_Father: {fileID: 1426141155}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &160081899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160081897}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!65 &160081900
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160081897}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.22553062, y: 1.4908094, z: 0.20643044}
+  m_Center: {x: 0.046731472, y: -0.03412676, z: -0.027209282}
+--- !u!114 &160081901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 160081897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 515e6e00f8b748a5af4c12d0c62801c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.MovingTool::Chairs.MovingTool.MovingTool
+  target: {fileID: 5116696182925310152}
+  center: {fileID: 1462395008}
+  rotationTarget: {fileID: 948619200}
+  maxDistance: 0.25
+  outline: {fileID: 160081899}
+  maxVelocity: 0.01
 --- !u!1 &305177444
 GameObject:
   m_ObjectHideFlags: 0
@@ -697,7 +789,7 @@ Transform:
   m_GameObject: {fileID: 948619199}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.425, z: 0}
+  m_LocalPosition: {x: 0, y: -1.666, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -828,7 +920,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5116696182925310152}
+  - {fileID: 160081898}
   - {fileID: 1462395008}
   - {fileID: 948619200}
   m_Father: {fileID: 0}
@@ -1261,7 +1353,7 @@ MonoBehaviour:
   raycastLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  planeHeight: 0
+  planeHeight: 1
 --- !u!4 &2099696414
 Transform:
   m_ObjectHideFlags: 0
@@ -28469,13 +28561,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5497198311828644466}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.33214033, y: 0.33214033, z: 0.33214036}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5724669013264501136}
-  m_Father: {fileID: 1426141155}
+  m_Father: {fileID: 160081898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &5124762251440145840
 MeshRenderer:
@@ -31647,9 +31739,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5116696182925310152}
-  - component: {fileID: 5497198311828644469}
-  - component: {fileID: 5497198311828644468}
-  - component: {fileID: 5497198311828644467}
   m_Layer: 0
   m_Name: spoon
   m_TagString: Untagged
@@ -31657,62 +31746,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &5497198311828644467
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5497198311828644466}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.41869423, y: 2.4192646, z: 0.43769506}
-  m_Center: {x: 0.17407392, y: 0.7096328, z: 0.0026387463}
---- !u!114 &5497198311828644468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5497198311828644466}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Chairs.Interactives::Chairs.Interactives.Outline
-  outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!114 &5497198311828644469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5497198311828644466}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 515e6e00f8b748a5af4c12d0c62801c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Chairs.MovingTool::Chairs.MovingTool.MovingTool
-  target: {fileID: 5116696182925310152}
-  center: {fileID: 1462395008}
-  rotationTarget: {fileID: 948619200}
-  maxDistance: 0.25
-  outline: {fileID: 5497198311828644468}
 --- !u!199 &5503784575214622683
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -34616,7 +34649,7 @@ MonoBehaviour:
   rootTransform: {fileID: 5999714600850868675}
   outline: {fileID: 5999714600850868676}
   config: {fileID: 11400000, guid: 48969d582adc2e34e9d42a7e2fb58441, type: 2}
-  movingTool: {fileID: 5497198311828644469}
+  movingTool: {fileID: 160081901}
   focusTarget: {fileID: 5999714600850868680}
 --- !u!114 &5999714600850868680
 MonoBehaviour:

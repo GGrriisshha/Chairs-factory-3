@@ -35,6 +35,11 @@ namespace Chairs.MovingTool
                 {
                     var positionToSet = hitWithPlane + _planeLocalHitPoint;
 
+                    var localPositionToSet = positionToSet - _currentTool.Target.position;
+                    if (localPositionToSet.magnitude > _currentTool.MaxVelocity)
+                        localPositionToSet = localPositionToSet.normalized * _currentTool.MaxVelocity;
+                    positionToSet = localPositionToSet + _currentTool.Target.position;
+
                     var localCenterPosition = positionToSet - _currentTool.Center.position;
                     if (localCenterPosition.magnitude > _currentTool.MaxDistance)
                         positionToSet = _currentTool.Center.position +
