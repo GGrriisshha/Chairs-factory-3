@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
+  m_Name: Potion
+  m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
+  itemId: potion
+  itemName: "\u0417\u0435\u043B\u044C\u0435"
+  itemDescription: "\u041F\u0440\u0438\u0432\u0435\u0442 \u043C\u0438\u0440"
+  maxStack: 1
+  itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
+  representationPrefab: {fileID: 818093778984720435, guid: 4b643aaf41bc74c42a39cb662e46ce95, type: 3}
+  isPotionIngredient: 0
+  path:
+    points: []
+    speed: 1
+    size: 0.01
+  isPotion: 1
+  brewingCenter: {x: 273, y: 384}
+  brewingSuccessRadius: 94.343414

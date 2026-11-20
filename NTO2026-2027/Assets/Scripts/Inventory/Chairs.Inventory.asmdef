@@ -1,0 +1,18 @@
+{
+    "name": "Chairs.Inventory",
+    "rootNamespace": "",
+    "references": [
+        "GUID:2bc30ef849316214e8cdb96c2e6898d5",
+        "GUID:4d78301b55aa429409ede7440904d728",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

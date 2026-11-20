@@ -1,0 +1,16 @@
+{
+    "name": "Chairs.Dialogues",
+    "rootNamespace": "",
+    "references": [
+        "GUID:4d78301b55aa429409ede7440904d728"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
