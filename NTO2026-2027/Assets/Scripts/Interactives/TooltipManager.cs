@@ -88,11 +88,13 @@ namespace Chairs.Interactives
             var tooltipsToShow = _tooltipTargets.Where(t => t.ShowTooltip && t.OnScreen).ToList();
 
             var tooltipsToRemove =
-                _activeTooltips.Where(t => !tooltipsToShow.Contains(t.Item1));
-            foreach (var tooltip in tooltipsToRemove)
+                _activeTooltips.Where(t => !tooltipsToShow.Contains(t.Item1)).ToList();
+            while (tooltipsToRemove.Count > 0)
             {
+                var tooltip = tooltipsToRemove.First();
                 _tooltipContent.Remove(tooltip.Item2);
                 _activeTooltips.Remove(tooltip);
+                tooltipsToRemove.RemoveAt(0);
             }
 
             var tooltipsToAdd =

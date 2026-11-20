@@ -52,7 +52,7 @@ namespace CameraControl
                 return;
 
             var target = hit.collider.GetComponentInParent<CameraFocusTarget>();
-            if (target == null || target.CameraPoint == null)
+            if (target == null || target.CameraPoint == null || !target.enabled)
                 return;
 
             if (target == _focusedTarget)
