@@ -10,7 +10,9 @@ namespace Chairs.Interactives
         public Transform Transform { get; }
         public Outline Outline { get; }
 
-        public event Action<int> OnInteracted;
+        public event Action<int, RaycastHit> OnWasPressed;
+        public event Action<int, RaycastHit> OnPressing;
+        public event Action<int, RaycastHit> OnFinishedPressing;
         public event Action<IInteractive> ActivityUpdated;
 
         public void PointerEntered();

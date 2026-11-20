@@ -21,10 +21,10 @@ namespace Chairs.HighLevelInteractives
 
         [SerializeField] private Setting[] toAdd;
 
-        private void OnEnable() => OnInteracted += Add;
-        private void OnDisable() => OnInteracted -= Add;
+        private void OnEnable() => OnWasPressed += Add;
+        private void OnDisable() => OnWasPressed -= Add;
 
-        private void Add(int buttonId)
+        private void Add(int buttonId, RaycastHit hit)
         {
             if (buttonId != 0)
                 return;

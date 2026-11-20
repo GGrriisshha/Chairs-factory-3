@@ -6,9 +6,9 @@ namespace Chairs.Interactives
     {
         [Header("Debug"), SerializeField] private string log;
         
-        private void OnEnable() => OnInteracted += Log;
-        private void OnDisable() => OnInteracted -= Log;
+        private void OnEnable() => OnWasPressed += Log;
+        private void OnDisable() => OnWasPressed -= Log;
         
-        private void Log(int buttonId) => Debug.Log($"Message: {log}, Button: {buttonId}");
+        private void Log(int buttonId, RaycastHit hit) => Debug.Log($"Message: {log}, Button: {buttonId}");
     }
 }

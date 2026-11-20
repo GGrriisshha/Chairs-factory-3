@@ -20,10 +20,10 @@ namespace Chairs.InteractiveInventories
             _model = new InventoryModel(config);
         }
 
-        private void OnEnable() => OnInteracted += Interacted;
-        private void OnDisable() => OnInteracted -= Interacted;
+        private void OnEnable() => OnWasPressed += Interacted;
+        private void OnDisable() => OnWasPressed -= Interacted;
 
-        private void Interacted(int buttonId)
+        private void Interacted(int buttonId, RaycastHit hit)
         {
             if (PlayerInventoryController.PlayerSlot.Item != null)
                 AddToInventory(buttonId);

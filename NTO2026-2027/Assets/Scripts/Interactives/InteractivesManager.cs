@@ -64,7 +64,7 @@ namespace Chairs.Interactives
 
         private void UpdateOutline()
         {
-            if (RaycastInteractive(out var interactive))
+            if (RaycastInteractive(out var interactive, out var hit))
             {
                 if (interactive == _pointerOnInteractive) return;
                 _pointerOnInteractive?.PointerExited();
@@ -80,16 +80,45 @@ namespace Chairs.Interactives
         
         private void UpdateInteraction()
         {
+            UpdateWasPressed();
+            UpdatePressing();
+            UpdateFinishedPressing();
+        }
+
+        private void UpdateWasPressed()
+        {
             var mouseId = Mouse.current.leftButton.wasPressedThisFrame ? 0 :
                 Mouse.current.rightButton.wasPressedThisFrame ? 1 : -1;
 
-            if (mouseId == -1 || !RaycastInteractive(out var interactive))
+            if (mouseId == -1 || !RaycastInteractive(out var interactive, out var hit))
                 return;
             
-            interactive.Interact(mouseId);
+            interactive.InteractWasPressed(mouseId, hit);
         }
 
-        private bool RaycastInteractive(out Interactive interactive)
+        private void UpdatePressing()
+        {
+            var mouseId = Mouse.current.leftButton.isPressed ? 0 :
+                Mouse.current.rightButton.isPressed ? 1 : -1;
+
+            if (mouseId == -1 || !RaycastInteractive(out var interactive, out var hit))
+                return;
+            
+            interactive.InteractPressing(mouseId, hit);
+        }
+        
+        private void UpdateFinishedPressing()
+        {
+            var mouseId = Mouse.current.leftButton.wasReleasedThisFrame ? 0 :
+                Mouse.current.rightButton.wasReleasedThisFrame ? 1 : -1;
+
+            if (mouseId == -1 || !RaycastInteractive(out var interactive, out var hit))
+                return;
+            
+            interactive.InteractFinishedPressing(mouseId, hit);
+        }
+        
+        private bool RaycastInteractive(out Interactive interactive, out RaycastHit raycastHit)
         {
             var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             if (Physics.Raycast(ray, out var hit, 1000, interactionLayer) &&
@@ -97,10 +126,12 @@ namespace Chairs.Interactives
                 i.CanBeInteracted)
             {
                 interactive = i;
+                raycastHit = hit;
                 return true;
             }
 
             interactive = null;
+            raycastHit = default;
             return false;
         }
     }

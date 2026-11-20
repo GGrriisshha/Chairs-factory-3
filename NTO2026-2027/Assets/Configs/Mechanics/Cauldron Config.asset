@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4de7324011e41cdbabc399acdd93729, type: 3}
+  m_Name: Cauldron Config
+  m_EditorClassIdentifier: Chairs.PotionBrewing::Chairs.PotionBrewing.CauldronConfig
+  areas:
+  - min: {x: 349.9994, y: 260.99808}
+    max: {x: 497.99988, y: 494.9994}
+  - min: {x: 3.9990234, y: 4.002323}
+    max: {x: 160.39948, y: 209.00116}
+  - min: {x: 67.39948, y: 294.00116}
+    max: {x: 202.39948, y: 452.00116}
+  size: {x: 500, y: 500}
+  potions:
+  - {fileID: 11400000, guid: 95c6068253d491a488325ccd3556a777, type: 2}
+  mainUITemplate: {fileID: 9197481963319205126, guid: 7fea56d4fcb383a4592a420d572a81c9, type: 3}
+  areaTemplate: {fileID: 9197481963319205126, guid: cc9c39afd6de0ac4581628861f651de0, type: 3}

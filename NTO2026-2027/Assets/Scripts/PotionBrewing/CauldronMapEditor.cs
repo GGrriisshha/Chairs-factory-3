@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Chairs.Items;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -160,6 +159,7 @@ namespace Chairs.PotionBrewing
             config.SetPotions(_potions.Select(p => (p.GetPosition() / size, p.GetRadius() / size)).ToArray());
             
             EditorUtility.SetDirty(config);
+            config.SetPotionsDirty();
         }
 
         public void Scan()
@@ -198,18 +198,11 @@ namespace Chairs.PotionBrewing
         public void UpdateAreas()
         {
             _areas.Clear();
-            _potions.Clear();
             
             for (var i = 0; i < _areasParent.childCount; i++)
             {
                 var child = _areasParent.GetChild(i);
                 _areas.Add(new BoundsInfo(child.GetChild(0), child.GetChild(1)));
-            }
-
-            for (var i = 0; i < _potionsParent.childCount; i++)
-            {
-                var child = _potionsParent.GetChild(i);
-                _potions.Add(new PotionRadiusInfo(child.GetChild(0), child.GetChild(0).GetChild(0)));
             }
         }
         
