@@ -19,5 +19,6 @@ MonoBehaviour:
   visiterPrefab: {fileID: 1461451453404772053, guid: 5e014a7f522e0c649ac60720a9a0a6f7, type: 3}
   startDialogues:
   - {fileID: 11400000, guid: 49d1cf7b8e512fa41a6df9bfb6729906, type: 2}
-  endDialogues: []
+  endDialogues:
+  - {fileID: 11400000, guid: d5db3fdeb48c5a14396d2ffcdb6af0fc, type: 2}
   coinsPerReputation: -1
