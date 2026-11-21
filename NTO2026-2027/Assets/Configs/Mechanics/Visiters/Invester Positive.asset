@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55baad4dd15c4e6ca7c6986e90e5c645, type: 3}
   m_Name: Invester Positive
   m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.InvesterVisiterConfig
-  spawnPart: 2
+  spawnPart: 5
   minReputationToSpawn: 100
   maxReputationToSpawn: 1000
   visiterName: "\u0418\u043D\u0432\u0435\u0441\u0442\u043E\u0440 \u0438\u0437 \u0431\u0430\u0448\u043D\u0438"

@@ -996,6 +996,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cbe9b8cb900606c4985e1514adc1014d, type: 2}
   - {fileID: 11400000, guid: d4934e2a277ad124a9bcb2c6902123df, type: 2}
   - {fileID: 11400000, guid: 4ed7a6e6a9c430c49a5b44115b1222b7, type: 2}
+  - {fileID: 11400000, guid: fe1837188f19b504f8708b9e47b34af7, type: 2}
+  - {fileID: 11400000, guid: c2ea76b2e8ae47548aa83d828751eb0c, type: 2}
   visitersWindowsFollowable: {fileID: 874084235}
   coins: 100
   reputation: 0
