@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Chairs.Dialogues;
+using Chairs.Visiters.ResourcesUI;
 using UIWindows;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -24,6 +25,7 @@ namespace Chairs.Visiters
 
         [Header("Resources"), SerializeField, Min(0)] private int coins = 100;
         [SerializeField] private int reputation;
+        [SerializeField, Min(0)] private float resourcesTooltipDuration = 3;
 
         private bool _logicStateBegan;
         private VisiterConfig _currentVisiterConfig;
@@ -49,6 +51,7 @@ namespace Chairs.Visiters
                 var delta = coinsToSet - _instance.coins;
                 _instance.coins = coinsToSet;
                 Debug.Log($"Coins set to {coinsToSet} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
+                CoinsChanged?.Invoke(coinsToSet, delta);
             }
         }
 
@@ -60,12 +63,17 @@ namespace Chairs.Visiters
                 var delta = value - _instance.reputation;
                 _instance.reputation = value;
                 Debug.Log($"Reputation set to {value} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
+                ReputationChanged?.Invoke(value, delta);
             }
         }
+
+        public static event Action<int, int> CoinsChanged;
+        public static event Action<int, int> ReputationChanged;
 
         private void Start()
         {
             _instance = this;
+            OpenResourcesWindow();
             ChooseNextVisiter();
         }
 
@@ -73,6 +81,11 @@ namespace Chairs.Visiters
         {
             DialogueUIController.SetClosed();
             _instance = null;
+        }
+
+        private void OpenResourcesWindow()
+        {
+            UIWindowsParentController.OpenWindow(new ResourcesUIWindowController(resourcesTooltipDuration));
         }
 
         private void ChooseNextVisiter()

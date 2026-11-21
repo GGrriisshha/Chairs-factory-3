@@ -205,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 515e6e00f8b748a5af4c12d0c62801c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Chairs.MovingTool::Chairs.MovingTool.MovingTool
-  target: {fileID: 5116696182925310152}
+  target: {fileID: 160081898}
   center: {fileID: 1462395008}
   rotationTarget: {fileID: 948619200}
   maxDistance: 0.25
@@ -999,6 +999,7 @@ MonoBehaviour:
   visitersWindowsFollowable: {fileID: 874084235}
   coins: 100
   reputation: 0
+  resourcesTooltipDuration: 3
 --- !u!4 &1477113912
 Transform:
   m_ObjectHideFlags: 0
