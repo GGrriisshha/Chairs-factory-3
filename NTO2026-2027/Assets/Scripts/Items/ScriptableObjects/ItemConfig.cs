@@ -20,6 +20,12 @@ namespace Items.ScriptableObjects
         [Header("Potion"), SerializeField] private bool isPotion;
         [SerializeField] private Vector2 brewingCenter;
         [SerializeField, Min(1)] private float brewingSuccessRadius = 1;
+
+        [Header("Crafting"), SerializeField] private CraftingTags tags;
+        [SerializeField] private bool isTimeCraftingStationSpeedChanger;
+        [SerializeField, Min(0)] private float timeCraftingStationSpeedModifier;
+        
+        [Header("Pot"), SerializeField] private Transform potItemRepresentation;
         
         public Item GetItem() =>
             new(
@@ -33,7 +39,11 @@ namespace Items.ScriptableObjects
                 path,
                 isPotion,
                 brewingCenter,
-                brewingSuccessRadius);
+                brewingSuccessRadius,
+                tags,
+                potItemRepresentation,
+                timeCraftingStationSpeedModifier,
+                isTimeCraftingStationSpeedChanger);
 
         #if UNITY_EDITOR
         public bool IsPotionIngredient => isPotionIngredient;

@@ -19,6 +19,12 @@ namespace Chairs.Items
         public readonly Vector2 BrewingCenter;
         public readonly float BrewingSuccessRadius;
 
+        public readonly CraftingTags Tags;
+        public readonly bool IsTimeCraftingStationSpeedChanger;
+        public readonly float TimeCraftingStationSpeedModifier;
+
+        public readonly Transform PotItemRepresentation;
+
         private int _potionQuality = 100;
 
         public int PotionQuality
@@ -27,7 +33,7 @@ namespace Chairs.Items
             set => _potionQuality = Mathf.Clamp(value, 1, 100);
         }
 
-        public Item(string id, string name, string description, int maxStack, Sprite icon, ItemRepresentation representationPrefab, bool isPotionIngredient, PotionPath potionPath, bool isPotion, Vector2 brewingCenter, float brewingSuccessRadius)
+        public Item(string id, string name, string description, int maxStack, Sprite icon, ItemRepresentation representationPrefab, bool isPotionIngredient, PotionPath potionPath, bool isPotion, Vector2 brewingCenter, float brewingSuccessRadius, CraftingTags tags, Transform potItemRepresentation, float timeCraftingStationSpeedModifier, bool isTimeCraftingStationSpeedChanger)
         {
             Id = id;
             Name = name;
@@ -40,6 +46,10 @@ namespace Chairs.Items
             IsPotion = isPotion;
             BrewingCenter = brewingCenter;
             BrewingSuccessRadius = brewingSuccessRadius;
+            Tags = tags;
+            PotItemRepresentation = potItemRepresentation;
+            TimeCraftingStationSpeedModifier = timeCraftingStationSpeedModifier;
+            IsTimeCraftingStationSpeedChanger = isTimeCraftingStationSpeedChanger;
         }
 
         public Item(Item item) :
@@ -54,6 +64,10 @@ namespace Chairs.Items
                 item.PotionPath,
                 item.IsPotion,
                 item.BrewingCenter,
-                item.BrewingSuccessRadius){}
+                item.BrewingSuccessRadius,
+                item.Tags,
+                item.PotItemRepresentation, 
+                item.TimeCraftingStationSpeedModifier, 
+                item.IsTimeCraftingStationSpeedChanger){}
     }
 }
