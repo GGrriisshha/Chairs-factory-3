@@ -1,4 +1,5 @@
-﻿using Chairs.Interactives;
+﻿using CameraControl;
+using Chairs.Interactives;
 using Chairs.Inventory;
 using Chairs.Items;
 using UIWindows;
@@ -10,6 +11,7 @@ namespace Chairs.PotionBrewing
     {
         [SerializeField] private CauldronConfig config;
         [SerializeField] private MovingTool.MovingTool movingTool;
+        [SerializeField] private CameraFocusTarget focusTarget;
 
         public Item PotionInside;
         
@@ -31,6 +33,7 @@ namespace Chairs.PotionBrewing
                 else if (PlayerInventoryController.AddItemsToExcess((PotionInside, 1)).Length == 0)
                 {
                     PotionInside = null;
+                    focusTarget.enabled = true;
                 }
                 return;
             }
@@ -46,6 +49,7 @@ namespace Chairs.PotionBrewing
             if (PlayerInventoryController.PlayerSlot.Item == null)
             {
                 PotionInside = CauldronUIController.ConfirmFinish();
+                focusTarget.enabled = PotionInside == null;
                 return;
             }
         }

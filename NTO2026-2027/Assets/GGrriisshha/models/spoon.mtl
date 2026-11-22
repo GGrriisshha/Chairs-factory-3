@@ -1,0 +1,13 @@
+# Blender 5.2.0 LTS MTL File: 'None'
+# www.blender.org
+
+newmtl Stylized_Wood_Bark.001
+Ns 9.999992
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 3
+map_Kd -o 0.14999999 -0.07 0 -s 0.90999997 -2.2999997 1 C:/Users/GGrriisshha/Downloads/textures/WoodBark_03_basecolor1.png
+map_Ke -o 0.14999999 -0.07 0 -s 0.90999997 -2.2999997 1 C:/Users/GGrriisshha/Downloads/textures/WoodBark_03_basecolor1.png
+map_Bump -o 0.14999999 -0.07 0 -s 0.90999997 -2.2999997 1 -bm 4.000000 C:/WoodBark_03_normalogl.jpg

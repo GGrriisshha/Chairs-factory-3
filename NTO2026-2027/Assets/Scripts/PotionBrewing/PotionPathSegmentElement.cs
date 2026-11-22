@@ -103,7 +103,7 @@ namespace Chairs.PotionBrewing
             if (_confirmed)
                 return progress;
             
-            var newProgress = _progress + progress * _speed;
+            var newProgress = _progress + progress * _speed / Vector2.Distance(ActualStart, ActualEnd);
 
             var excess = newProgress >= 1 ? newProgress - 1 : -1;
             

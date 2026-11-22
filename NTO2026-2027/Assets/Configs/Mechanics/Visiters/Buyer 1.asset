@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e645226ebea4245a61e7f10beb0c69b, type: 3}
   m_Name: Buyer 1
   m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.BuyerVisiterConfig
-  spawnPart: 2
+  spawnPart: 3
   minReputationToSpawn: -1000
   maxReputationToSpawn: 1000
   visiterName: "\u041F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C 1"
