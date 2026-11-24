@@ -17,7 +17,7 @@ MonoBehaviour:
   itemDescription: "\u041F\u0440\u0438\u0432\u0435\u0442 \u043C\u0438\u0440"
   maxStack: 1
   itemIcon: {fileID: 10901, guid: 0000000000000000f000000000000000, type: 0}
-  representationPrefab: {fileID: 818093778984720435, guid: 4b643aaf41bc74c42a39cb662e46ce95, type: 3}
+  representationPrefab: {fileID: 4662513086521423283, guid: dadb6ccbd2d2f8b4d8c8505e74a9059e, type: 3}
   isPotionIngredient: 0
   path:
     points: []
@@ -26,3 +26,8 @@ MonoBehaviour:
   isPotion: 1
   brewingCenter: {x: 273, y: 384}
   brewingSuccessRadius: 94.343414
+  tags:
+    tags: []
+  isTimeCraftingStationSpeedChanger: 0
+  timeCraftingStationSpeedModifier: 0
+  potItemRepresentation: {fileID: 0}
