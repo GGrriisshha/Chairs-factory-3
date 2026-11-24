@@ -3,6 +3,7 @@ using System.Linq;
 using Chairs.Interactives;
 using Chairs.Inventory;
 using Chairs.Items;
+using NUnit.Framework;
 using UnityEngine;
 
 namespace Chairs.Crafting
@@ -19,6 +20,8 @@ namespace Chairs.Crafting
         
         protected List<(Item, int)> ItemsWithoutRecipes = new List<(Item, int)>();
         protected readonly List<RecipeOnWork> WorkingRecipes = new List<RecipeOnWork>();
+        protected readonly List<RecipeOnWork> RecipesNotDone =  new List<RecipeOnWork>();
+        protected readonly List<RecipeOnWork> RecipesDone = new List<RecipeOnWork>();
         
         private void OnEnable() => OnWasPressed += Interact;
         private void OnDisable() => OnWasPressed -= Interact;
@@ -72,9 +75,16 @@ namespace Chairs.Crafting
             {
                 var recipeOnWork = new RecipeOnWork(recipe);
                 WorkingRecipes.Add(recipeOnWork);
-                ItemsWithoutRecipes = CleanupIngredients(newIngredients);
-                recipeOnWork.OnDone += () => RecipeDone(recipeOnWork);
+                RecipesNotDone.Add(recipeOnWork);
+                recipeOnWork.OnDone += () =>
+                {
+                    RecipesNotDone.Remove(recipeOnWork);
+                    RecipesDone.Add(recipeOnWork);
+                    RecipeDone(recipeOnWork);
+                };
                 RecipeAdded(recipeOnWork);
+                
+                ItemsWithoutRecipes = CleanupIngredients(newIngredients);
                 recipe = recipes.GetRecipeByItems(ItemsWithoutRecipes, out newIngredients);
             }
         }
@@ -84,15 +94,15 @@ namespace Chairs.Crafting
 
         private void TryGetResult()
         {
-            var doneRecipes = WorkingRecipes.Where(r => r.IsDone()).ToList();
-            if (doneRecipes.Count == 0)
+            if (RecipesDone.Count == 0)
             {
                 var excess = PlayerInventoryController.AddItemsToExcess(ItemsWithoutRecipes.ToArray());
                 ItemsWithoutRecipes = excess.ToList();
             }
             else
             {
-                foreach (var recipe in doneRecipes)
+                var recipesToRemove = new List<RecipeOnWork>();
+                foreach (var recipe in RecipesDone)
                 {
                     var result = recipe.GetResult();
                     var excess = PlayerInventoryController.AddItemsToExcess(result);
@@ -100,10 +110,16 @@ namespace Chairs.Crafting
                         recipe.SetResult(excess.ToList());
                     else
                     {
-                        _inputItemsAmount -= recipe.GetRecipe().GetInputItemsAmount();
-                        WorkingRecipes.Remove(recipe);
                         RecipeTaken(recipe);
+                        recipesToRemove.Add(recipe);
                     }
+                }
+
+                foreach (var recipe in recipesToRemove)
+                {
+                    WorkingRecipes.Remove(recipe);
+                    RecipesDone.Remove(recipe);
+                    _inputItemsAmount -= recipe.GetRecipe().GetInputItemsAmount();
                 }
             }
         }
