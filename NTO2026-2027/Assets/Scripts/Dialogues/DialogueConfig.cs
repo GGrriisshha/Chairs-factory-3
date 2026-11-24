@@ -21,7 +21,7 @@ namespace Chairs.Dialogues
         
         [SerializeField] private DialoguePhrase[] phrases;
         
-        public Dialogue Dialogue =>
+        public Dialogue GetDialogue() =>
             new (phrases.Select(p => (p.PhraseTitle, p.PhraseText, p.CharacterDuration)).ToArray());
     }
 }

@@ -1,6 +1,5 @@
 ﻿using System;
 using UIWindows;
-using UnityEngine;
 
 namespace Chairs.Inventory
 {

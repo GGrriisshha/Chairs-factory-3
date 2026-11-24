@@ -26,6 +26,6 @@ namespace Chairs.Visiters
         protected Dialogue GetRandomEndDialogue() => GetRandomDialogue(endDialogues);
         
         protected Dialogue GetRandomDialogue(DialogueConfig[] configs) =>
-            configs[Random.Range(0, configs.Length)].Dialogue;
+            configs[Random.Range(0, configs.Length)].GetDialogue();
     }
 }

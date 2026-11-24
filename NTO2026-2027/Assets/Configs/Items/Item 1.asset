@@ -31,3 +31,9 @@ MonoBehaviour:
   isPotion: 0
   brewingCenter: {x: 0, y: 0}
   brewingSuccessRadius: 1
+  tags:
+    tags:
+    - pots--ingredient
+  isTimeCraftingStationSpeedChanger: 0
+  timeCraftingStationSpeedModifier: 0
+  potItemRepresentation: {fileID: 0}

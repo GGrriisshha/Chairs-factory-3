@@ -1,4 +1,6 @@
 ﻿using System;
+using Endings;
+using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,14 +12,24 @@ namespace Chairs.MovingTool
         [SerializeField] private LayerMask raycastLayerMask;
         [SerializeField] private float planeHeight;
 
+        private bool _pointerOnWindow;
+        
         private bool _moving;
         private MovingTool _currentTool;
         private Vector3 _planeLocalHitPoint;
 
         private MovingTool _outlined;
-        
+
+        private void Awake()
+        {
+            UIWindowView.OnPointerEntered += _ => _pointerOnWindow = true;
+            UIWindowView.OnPointerExited += _ => _pointerOnWindow = false;
+        }
+
         private void Update()
         {
+            if (EndingsManager.GameEnded)
+                return;
             UpdateOutline();
             UpdateNoTool();
             UpdateCurrentTool();
@@ -25,7 +37,7 @@ namespace Chairs.MovingTool
 
         private void UpdateCurrentTool()
         {
-            if (!_moving)
+            if (!_moving || _pointerOnWindow)
                 return;
 
             if (Mouse.current.leftButton.isPressed)
@@ -63,7 +75,7 @@ namespace Chairs.MovingTool
 
         private void UpdateNoTool()
         {
-            if (_moving || !Mouse.current.leftButton.wasPressedThisFrame || !RaycastMovingTool(out var tool))
+            if (_moving || _pointerOnWindow || !Mouse.current.leftButton.wasPressedThisFrame || !RaycastMovingTool(out var tool))
                 return;
 
             _moving = true;
@@ -79,7 +91,7 @@ namespace Chairs.MovingTool
 
         private void UpdateOutline()
         {
-            if (_moving)
+            if (_moving || _pointerOnWindow)
                 return;
 
             RaycastMovingTool(out var tool);

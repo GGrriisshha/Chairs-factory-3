@@ -1,3 +1,4 @@
+using Endings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -32,6 +33,8 @@ namespace CameraControl
 
         private void Update()
         {
+            if (EndingsManager.GameEnded)
+                return;
             HandleInput();
             UpdateMovement();
         }

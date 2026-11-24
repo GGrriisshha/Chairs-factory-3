@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Endings;
 using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -71,7 +72,7 @@ namespace Chairs.Interactives
 
         private void Update()
         {
-            if (!_showLineTooltips)
+            if (!_showLineTooltips || EndingsManager.GameEnded)
                 return;
             
             UpdateTooltipParentPosition();
