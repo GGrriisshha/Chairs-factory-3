@@ -150,6 +150,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 602515771}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &70636661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 70636663}
+  - component: {fileID: 70636662}
+  m_Layer: 5
+  m_Name: Ending UIDocument
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &70636662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70636661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 93c91180f36ffd745b1433afda85c775, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: a8a5e98fd2a31a4449a0b62439bc2470, type: 3}
+  m_SortingOrder: 1
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &70636663
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 70636661}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &160081897
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,6 +407,55 @@ Transform:
   - {fileID: 400880965}
   m_Father: {fileID: 946006086}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &382776143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 382776144}
+  - component: {fileID: 382776145}
+  m_Layer: 0
+  m_Name: Endings
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &382776144
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382776143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 703502805}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &382776145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 382776143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d818217b71044c50b59716a4252c4f02, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Endings::Endings.EndingsManager
+  document: {fileID: 70636662}
+  endings:
+  - {fileID: 11400000, guid: d01e4d4eba78cbf4fbb9984fd18969f8, type: 2}
+  - {fileID: 11400000, guid: 3b6e9c392cf005941b35f887f6d18402, type: 2}
+  - {fileID: 11400000, guid: bc5681781c09cb344a50e4379e2859b4, type: 2}
 --- !u!1 &383946822
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,6 +945,7 @@ Transform:
   - {fileID: 2099696414}
   - {fileID: 1477113912}
   - {fileID: 411609385}
+  - {fileID: 382776144}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &794929348
@@ -2017,7 +2122,7 @@ GameObject:
   - component: {fileID: 1854590050}
   - component: {fileID: 1854590049}
   m_Layer: 5
-  m_Name: UIDocument
+  m_Name: Main UIDocument
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6276,7 +6381,7 @@ GameObject:
   - component: {fileID: 1292894929016895784}
   - component: {fileID: 5416139188793307942}
   - component: {fileID: 1815304048806330983}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: default
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32853,7 +32958,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3493820298126191120}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53680,6 +53785,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 7771381913507287859}
   - {fileID: 1854590050}
+  - {fileID: 70636663}
   - {fileID: 2062325909}
   - {fileID: 703502805}
   - {fileID: 1264352476}

@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Endings;
+using UIWindows;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -20,10 +22,15 @@ namespace Chairs.Interactives
 
         private Interactive _pointerOnInteractive;
 
+        private bool _pointerOnWindow;
+
         private void Awake()
         {
             _instance = this;
             SetInteractivesList();
+            
+            UIWindowView.OnPointerEntered += _ => _pointerOnWindow = true;
+            UIWindowView.OnPointerExited += _ => _pointerOnWindow = false;
         }
         
         public static void SetInteractivesList()
@@ -58,6 +65,8 @@ namespace Chairs.Interactives
         
         private void Update()
         {
+            if (EndingsManager.GameEnded)
+                return;
             UpdateOutline();
             UpdateInteraction();
         }
@@ -121,7 +130,7 @@ namespace Chairs.Interactives
         private bool RaycastInteractive(out Interactive interactive, out RaycastHit raycastHit)
         {
             var ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            if (Physics.Raycast(ray, out var hit, 1000, interactionLayer) &&
+            if (!_pointerOnWindow && Physics.Raycast(ray, out var hit, 1000, interactionLayer) &&
                 hit.transform.TryGetComponent<Interactive>(out var i) &&
                 i.CanBeInteracted)
             {

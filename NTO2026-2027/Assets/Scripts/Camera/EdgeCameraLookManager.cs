@@ -1,3 +1,4 @@
+using Endings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -30,6 +31,9 @@ namespace CameraControl
 
         private void Update()
         {
+            if (EndingsManager.GameEnded)
+                return;
+            
             if (!TryGetMouseX(out var mouseX))
                 return;
 

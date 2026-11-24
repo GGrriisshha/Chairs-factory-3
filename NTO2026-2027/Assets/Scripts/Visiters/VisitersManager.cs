@@ -67,6 +67,8 @@ namespace Chairs.Visiters
             }
         }
 
+        public static bool GameEnded;
+        
         public static event Action<int, int> CoinsChanged;
         public static event Action<int, int> ReputationChanged;
 
@@ -156,6 +158,9 @@ namespace Chairs.Visiters
 
         private void Update()
         {
+            if (GameEnded)
+                return;
+            
             switch (CurrentVisiterState)
             {
                 case VisiterState.None:
