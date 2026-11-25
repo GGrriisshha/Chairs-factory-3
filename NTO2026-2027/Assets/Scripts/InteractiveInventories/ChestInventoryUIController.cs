@@ -9,7 +9,6 @@ namespace InteractiveInventories
         private readonly InventoryConfig _config;
         private readonly InventoryModel _model;
         private readonly TransformFollowable _followable;
-        private InventoryUIView _view;
         
         public ChestInventoryUIController(int index, InventoryConfig config, InventoryModel model, TransformFollowable followable) : base($"chest-{index}")
         {
@@ -20,10 +19,10 @@ namespace InteractiveInventories
 
         protected override UIWindowView CreateView()
         {
-            _view = new InventoryUIView(this, _config, new FollowPositionSetter(_followable), _model.Slots,
+            var view = new InventoryUIView(this, _config, new FollowPositionSetter(_followable), _model.Slots,
                 new Translate(new Length(-50, LengthUnit.Percent), new Length(-50, LengthUnit.Percent)));
-            _view.InitContent();
-            return _view;
+            view.InitContent();
+            return view;
         }
     }
 }

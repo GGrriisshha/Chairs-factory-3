@@ -18,6 +18,7 @@ namespace Chairs.Inventory
         public override void InitContent()
         {
             CreateSlots();
+            AfterSlotsCreated();
         }
 
         private void CreateSlots()
@@ -42,5 +43,7 @@ namespace Chairs.Inventory
                 slotsParent.Add(slotInstance);
             }
         }
+        
+        protected virtual void AfterSlotsCreated(){}
     }
 }
