@@ -38,10 +38,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Float: 2
     - _QueueControl: 0
     - _QueueOffset: 0
     - _power: 7
-    - _power2: 0.07
+    - _power2: 0.015
     - _power_1: 0.5
     - _scale: 3
     - _speed: 0.15
