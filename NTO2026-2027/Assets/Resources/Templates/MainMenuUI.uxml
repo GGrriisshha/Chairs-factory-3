@@ -1,8 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="parent" style="flex-grow: 1; justify-content: center;">
-        <ui:VisualElement name="content" style="flex-grow: 0; align-self: center; justify-content: center; min-width: 200px;">
-            <ui:Button text="Играть" name="play"/>
-            <ui:Button text="Выйти" name="quit"/>
+        <ui:VisualElement name="content" style="flex-grow: 0; align-self: center; justify-content: center; min-width: 200px; -unity-font-definition: resource(&quot;Template texture/NK123&quot;); color: rgb(136, 66, 185); font-size: 18px;">
+            <ui:Button text="Играть" name="play" style="background-image: resource(&quot;Template texture/button2 2&quot;); background-color: rgba(188, 188, 188, 0); -unity-background-image-tint-color: rgb(255, 255, 255); border-bottom-width: 0; border-right-width: 0; border-top-width: 0; border-left-width: 0;"/>
+            <ui:Button text="Выйти" name="quit" style="background-image: resource(&quot;Template texture/button2 2&quot;); background-color: rgba(188, 188, 188, 0); border-left-width: 0; border-bottom-width: 0; border-right-width: 0; border-top-width: 0;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
