@@ -177,20 +177,8 @@ namespace Chairs.PotionBrewing
 
         private Item Finish(bool lost)
         {
-            Item potion = null;
-            if (lost)
-            {
-                Debug.Log("You lost!");
-            }
-            else
-            { 
-                potion = CheckForPotions();
-                Debug.Log(potion == null
-                    ? "You did not brew a potion!"
-                    : $"You brewed {potion.Name} ({potion.PotionQuality}% Quality)!");
-            }
             UIWindowsParentController.CloseWindow("cauldron-ui");
-            return potion;
+            return lost ? null : CheckForPotions();
         }
 
         private Item CheckForPotions()

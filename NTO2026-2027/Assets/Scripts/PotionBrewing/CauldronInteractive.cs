@@ -9,9 +9,15 @@ namespace Chairs.PotionBrewing
 {
     public class CauldronInteractive : Interactive
     {
-        [SerializeField] private CauldronConfig config;
+        [Header("General"), SerializeField] private CauldronConfig config;
         [SerializeField] private MovingTool.MovingTool movingTool;
         [SerializeField] private CameraFocusTarget focusTarget;
+
+        [Header("Audio"), SerializeField] private AudioSource ambient;
+        [SerializeField] private AudioSource newItem;
+        [SerializeField, Range(0, 2)] private float newItemPitchRandom;
+        [SerializeField] private AudioSource failed;
+        [SerializeField, Range(0, 2)] private float failedPitchRandom;
 
         public Item PotionInside;
         
@@ -29,6 +35,7 @@ namespace Chairs.PotionBrewing
                 if (PotionInside == null)
                 {
                     UIWindowsParentController.OpenWindow(new CauldronUIController(config, movingTool));
+                    ambient.Play();
                 }
                 else if (PlayerInventoryController.AddItemsToExcess((PotionInside, 1)).Length == 0)
                 {
@@ -43,13 +50,24 @@ namespace Chairs.PotionBrewing
                 var toAdd = mouseId == 0 ? PlayerInventoryController.PlayerSlot.Amount : 1;
                 CauldronUIController.AddItems(PlayerInventoryController.PlayerSlot.Item, toAdd);
                 PlayerInventoryController.PlayerSlot.SetItem(PlayerInventoryController.PlayerSlot.Item, PlayerInventoryController.PlayerSlot.Amount - toAdd);
+                
+                newItem.pitch = Random.Range(1 - newItemPitchRandom, 1 + newItemPitchRandom);
+                newItem.Play();
+                
                 return;
             }
 
             if (PlayerInventoryController.PlayerSlot.Item == null)
             {
                 PotionInside = CauldronUIController.ConfirmFinish();
+                ambient.Stop();
                 focusTarget.enabled = PotionInside == null;
+                if (PotionInside == null)
+                {
+                    failed.pitch = Random.Range(1 - failedPitchRandom, 1 + failedPitchRandom);
+                    failed.Play();
+                }
+
                 return;
             }
         }

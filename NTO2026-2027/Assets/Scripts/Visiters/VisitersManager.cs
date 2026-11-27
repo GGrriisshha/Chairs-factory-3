@@ -26,6 +26,8 @@ namespace Chairs.Visiters
         [Header("Resources"), SerializeField, Min(0)] private int coins = 100;
         [SerializeField] private int reputation;
         [SerializeField, Min(0)] private float resourcesTooltipDuration = 3;
+        [SerializeField] private AudioSource getCoinsSource;
+        [SerializeField, Range(0, 2)] private float getCoinsPitchRandom;
 
         private bool _logicStateBegan;
         private VisiterConfig _currentVisiterConfig;
@@ -50,7 +52,13 @@ namespace Chairs.Visiters
                 var coinsToSet = Mathf.Max(0, value);
                 var delta = coinsToSet - _instance.coins;
                 _instance.coins = coinsToSet;
-                Debug.Log($"Coins set to {coinsToSet} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
+
+                if (delta > 0)
+                {
+                    _instance.getCoinsSource.pitch = Random.Range(1 - _instance.getCoinsPitchRandom, 1 + _instance.getCoinsPitchRandom);
+                    _instance.getCoinsSource.Play();
+                }
+                
                 CoinsChanged?.Invoke(coinsToSet, delta);
             }
         }
@@ -62,7 +70,6 @@ namespace Chairs.Visiters
             {
                 var delta = value - _instance.reputation;
                 _instance.reputation = value;
-                Debug.Log($"Reputation set to {value} ({(delta > 0 ? $"<color=green>+{delta}</color>" : $"<color=red>{delta}</color>")})");
                 ReputationChanged?.Invoke(value, delta);
             }
         }
