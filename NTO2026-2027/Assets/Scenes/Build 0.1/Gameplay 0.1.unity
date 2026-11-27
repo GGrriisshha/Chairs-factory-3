@@ -12305,7 +12305,7 @@ MonoBehaviour:
   reputation: 0
   resourcesTooltipDuration: 3
   getCoinsSource: {fileID: 669557115}
-  getCoinsPitchRandom: 1
+  getCoinsPitchRandom: 0.5
 --- !u!4 &1477113912
 Transform:
   m_ObjectHideFlags: 0
@@ -23570,7 +23570,7 @@ Transform:
   m_GameObject: {fileID: 2062325908}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.65, z: -16.514}
+  m_LocalPosition: {x: 0, y: 0.15, z: -16.514}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -59861,9 +59861,9 @@ MonoBehaviour:
   focusTarget: {fileID: 5999714600850868680}
   ambient: {fileID: 312316329}
   newItem: {fileID: 122696084}
-  newItemPitchRandom: 1
+  newItemPitchRandom: 0.5
   failed: {fileID: 1604326185}
-  failedPitchRandom: 1
+  failedPitchRandom: 0.5
 --- !u!114 &5999714600850868680
 MonoBehaviour:
   m_ObjectHideFlags: 0

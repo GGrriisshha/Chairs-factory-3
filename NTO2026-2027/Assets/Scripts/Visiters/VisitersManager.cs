@@ -53,7 +53,7 @@ namespace Chairs.Visiters
                 var delta = coinsToSet - _instance.coins;
                 _instance.coins = coinsToSet;
 
-                if (delta > 0)
+                if (delta != 0)
                 {
                     _instance.getCoinsSource.pitch = Random.Range(1 - _instance.getCoinsPitchRandom, 1 + _instance.getCoinsPitchRandom);
                     _instance.getCoinsSource.Play();

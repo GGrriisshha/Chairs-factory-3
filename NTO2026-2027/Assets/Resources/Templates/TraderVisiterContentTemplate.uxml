@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="parent" style="flex-grow: 1; -unity-font-definition: resource(&quot;Template texture/RuslanDisplay-Regular&quot;);">
-        <ui:VisualElement name="content" style="flex-grow: 1; flex-direction: row; justify-content: space-between; align-items: center;"/>
+        <ui:VisualElement name="content" style="flex-grow: 1; flex-direction: row; justify-content: center; align-items: center;"/>
         <ui:Label text="Label" name="sum" style="-unity-text-align: middle-center; color: rgb(204, 204, 204); -unity-font-definition: resource(&quot;Template texture/NK123&quot;); font-size: 16px;"/>
         <ui:Button text="Подтвердить" name="confirm" style="background-image: resource(&quot;Template texture/button2 1&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-left-width: 0; border-right-width: 0; border-bottom-width: 0; color: rgb(132, 105, 149); align-self: center; width: 184px; -unity-font-definition: resource(&quot;Template texture/NK123&quot;); -unity-font-style: normal; font-size: 16px;"/>
     </ui:VisualElement>
