@@ -12,7 +12,7 @@ namespace Chairs.Crafting
     {
         [Header("General Crafting Station"), SerializeField] private CraftingRecipesConfig recipes;
         [SerializeField] private string tagAllowed;
-        [SerializeField] private string ignoreMaxAmountTag;
+        [SerializeField] protected string ignoreMaxAmountTag;
         [SerializeField, Min(1)] private int maxInputItems = 1;
         [SerializeField, Min(1)] private int maxRecipes = 1;
 
@@ -81,8 +81,10 @@ namespace Chairs.Crafting
                     RecipesNotDone.Remove(recipeOnWork);
                     RecipesDone.Add(recipeOnWork);
                     RecipeDone(recipeOnWork);
+                    Debug.Log("Recipe done");
                 };
                 RecipeAdded(recipeOnWork);
+                Debug.Log("Recipe added");
                 
                 ItemsWithoutRecipes = CleanupIngredients(newIngredients);
                 recipe = recipes.GetRecipeByItems(ItemsWithoutRecipes, out newIngredients);

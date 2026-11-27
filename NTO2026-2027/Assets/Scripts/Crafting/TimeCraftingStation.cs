@@ -29,7 +29,7 @@ namespace Chairs.Crafting
 
         protected override void ItemsAdded(Item item, int amount)
         {
-            if (!item.IsTimeCraftingStationSpeedChanger)
+            if (!item.IsTimeCraftingStationSpeedChanger || !item.Tags.HasTag(ignoreMaxAmountTag))
                 return;
             
             TimeModifier *= Mathf.Pow(item.TimeCraftingStationSpeedModifier, amount);

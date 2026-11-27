@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ab9f061806442ceb4f1cb9e6f719274, type: 3}
+  m_Name: Crushing Recipes
+  m_EditorClassIdentifier: Chairs.Crafting::Chairs.Crafting.CraftingRecipesConfig
+  recipes:
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
+      minAmount: 4
+      maxAmount: 6
+    minCraftTime: 20
+    maxCraftTime: 40
