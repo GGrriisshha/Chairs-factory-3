@@ -18,6 +18,8 @@ namespace Chairs.PotionBrewing
         [SerializeField, Range(0, 2)] private float newItemPitchRandom;
         [SerializeField] private AudioSource failed;
         [SerializeField, Range(0, 2)] private float failedPitchRandom;
+        [SerializeField] private AudioSource successful;
+        [SerializeField, Range(0, 2)] private float successfulPitchRandom;
 
         public Item PotionInside;
         
@@ -66,6 +68,11 @@ namespace Chairs.PotionBrewing
                 {
                     failed.pitch = Random.Range(1 - failedPitchRandom, 1 + failedPitchRandom);
                     failed.Play();
+                }
+                else
+                {
+                    successful.pitch = Random.Range(1 - successfulPitchRandom, 1 + successfulPitchRandom);
+                    successful.Play();
                 }
 
                 return;

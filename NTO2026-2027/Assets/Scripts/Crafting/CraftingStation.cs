@@ -3,7 +3,6 @@ using System.Linq;
 using Chairs.Interactives;
 using Chairs.Inventory;
 using Chairs.Items;
-using NUnit.Framework;
 using UnityEngine;
 
 namespace Chairs.Crafting
@@ -15,6 +14,9 @@ namespace Chairs.Crafting
         [SerializeField] protected string ignoreMaxAmountTag;
         [SerializeField, Min(1)] private int maxInputItems = 1;
         [SerializeField, Min(1)] private int maxRecipes = 1;
+        
+        [Header("Sounds"), SerializeField] private AudioSource doneSource;
+        [SerializeField, Range(0, 2)] private float doneSourcePitchRandom;
 
         private int _inputItemsAmount;
         
@@ -81,10 +83,11 @@ namespace Chairs.Crafting
                     RecipesNotDone.Remove(recipeOnWork);
                     RecipesDone.Add(recipeOnWork);
                     RecipeDone(recipeOnWork);
-                    Debug.Log("Recipe done");
+
+                    doneSource.pitch = Random.Range(1 - doneSourcePitchRandom, 1 + doneSourcePitchRandom);
+                    doneSource.Play();
                 };
                 RecipeAdded(recipeOnWork);
-                Debug.Log("Recipe added");
                 
                 ItemsWithoutRecipes = CleanupIngredients(newIngredients);
                 recipe = recipes.GetRecipeByItems(ItemsWithoutRecipes, out newIngredients);

@@ -36,7 +36,7 @@ MonoBehaviour:
     - pots--ingredient
     - crushing--ingredient
     - dryer--ingredient
-    - merging--ingredient
+    - mixing--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 0
   potItemRepresentation: {fileID: 0}

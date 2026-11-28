@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1ab9f061806442ceb4f1cb9e6f719274, type: 3}
-  m_Name: Merging Recipes
+  m_Name: Mixing Recipes
   m_EditorClassIdentifier: Chairs.Crafting::Chairs.Crafting.CraftingRecipesConfig
   recipes:
   - inputIngredients:

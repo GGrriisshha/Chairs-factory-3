@@ -12,6 +12,7 @@ namespace Chairs.MovingTool
         [SerializeField, Min(0)] private float maxDistance;
         [SerializeField] private Outline outline;
         [SerializeField, Range(0, .1f)] private float maxVelocity;
+        [SerializeField] private AudioSource movingSource;
         
         public event Action<float> OnChanged;
         
@@ -23,5 +24,6 @@ namespace Chairs.MovingTool
         public float MaxDistance => maxDistance;
         public Outline Outline => outline;
         public float MaxVelocity => maxVelocity;
+        public AudioSource MovingSource => movingSource;
     }
 }
