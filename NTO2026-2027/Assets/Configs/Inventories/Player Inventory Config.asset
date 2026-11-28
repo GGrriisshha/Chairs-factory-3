@@ -20,6 +20,9 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
     amount: 20
     slotIndex: 4
+  - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
+    amount: 20
+    slotIndex: 3
   uiName: 
   playerItemPlaneLayerMask:
     serializedVersion: 2

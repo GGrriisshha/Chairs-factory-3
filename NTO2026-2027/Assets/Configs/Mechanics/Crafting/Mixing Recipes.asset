@@ -28,3 +28,18 @@ MonoBehaviour:
       maxAmount: 10
     minCraftTime: 5
     maxCraftTime: 10
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+      tag: 
+      amount: 2
+      type: 0
+    - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
+      tag: 
+      amount: 2
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
+      minAmount: 20
+      maxAmount: 30
+    minCraftTime: 5
+    maxCraftTime: 10
