@@ -24,18 +24,24 @@ MonoBehaviour:
   trades:
   - chancePart: 1
     item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
-    minAmount: 5
-    maxAmount: 10
+    minAmount: 15
+    maxAmount: 30
     minPrice: 3
     maxPrice: 8
   - chancePart: 1
     item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-    minAmount: 5
-    maxAmount: 8
+    minAmount: 15
+    maxAmount: 20
     minPrice: 5
     maxPrice: 10
+  - chancePart: 1
+    item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
+    minAmount: 15
+    maxAmount: 30
+    minPrice: 3
+    maxPrice: 6
   minTradesAmount: 1
-  maxTradesAmount: 2
+  maxTradesAmount: 3
   tradeSuccessfulDialogues:
   - {fileID: 11400000, guid: 394c13248ee4c4d4fb976e0bed940d71, type: 2}
   tradeFailedDialogues:

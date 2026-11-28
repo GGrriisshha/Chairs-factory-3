@@ -11,7 +11,7 @@ namespace Chairs.PotionBrewing
     {
         [Header("General"), SerializeField] private CauldronConfig config;
         [SerializeField] private MovingTool.MovingTool movingTool;
-        [SerializeField] private CameraFocusTarget focusTarget;
+        //[SerializeField] private CameraFocusTarget focusTarget;
 
         [Header("Audio"), SerializeField] private AudioSource ambient;
         [SerializeField] private AudioSource newItem;
@@ -38,11 +38,11 @@ namespace Chairs.PotionBrewing
                 {
                     UIWindowsParentController.OpenWindow(new CauldronUIController(config, movingTool));
                     ambient.Play();
+                    EdgeCameraLookManager.CanMove = false;
                 }
                 else if (PlayerInventoryController.AddItemsToExcess((PotionInside, 1)).Length == 0)
                 {
                     PotionInside = null;
-                    focusTarget.enabled = true;
                 }
                 return;
             }
@@ -63,7 +63,7 @@ namespace Chairs.PotionBrewing
             {
                 PotionInside = CauldronUIController.ConfirmFinish();
                 ambient.Stop();
-                focusTarget.enabled = PotionInside == null;
+                EdgeCameraLookManager.CanMove = true;
                 if (PotionInside == null)
                 {
                     failed.pitch = Random.Range(1 - failedPitchRandom, 1 + failedPitchRandom);

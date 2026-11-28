@@ -5489,7 +5489,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: b3769e259e867964c829a7fa72bccefd, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.5
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -14783,12 +14783,12 @@ MonoBehaviour:
   movementSpeed: 10
   visitersParent: {fileID: 940718182}
   configs:
-  - {fileID: 11400000, guid: c2015c6055ca3084ab14ce3e5cd40d6d, type: 2}
-  - {fileID: 11400000, guid: cbe9b8cb900606c4985e1514adc1014d, type: 2}
   - {fileID: 11400000, guid: d4934e2a277ad124a9bcb2c6902123df, type: 2}
-  - {fileID: 11400000, guid: 4ed7a6e6a9c430c49a5b44115b1222b7, type: 2}
   - {fileID: 11400000, guid: fe1837188f19b504f8708b9e47b34af7, type: 2}
   - {fileID: 11400000, guid: c2ea76b2e8ae47548aa83d828751eb0c, type: 2}
+  - {fileID: 11400000, guid: 4ed7a6e6a9c430c49a5b44115b1222b7, type: 2}
+  - {fileID: 11400000, guid: c2015c6055ca3084ab14ce3e5cd40d6d, type: 2}
+  - {fileID: 11400000, guid: cbe9b8cb900606c4985e1514adc1014d, type: 2}
   visitersWindowsFollowable: {fileID: 874084235}
   coins: 100
   reputation: 0
@@ -33378,7 +33378,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4208989830407847848}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fe214b57b7caf44b8c1ea61ebfcb379, type: 3}
   m_Name: 
@@ -63297,7 +63297,6 @@ MonoBehaviour:
   outline: {fileID: 5999714600850868676}
   config: {fileID: 11400000, guid: 48969d582adc2e34e9d42a7e2fb58441, type: 2}
   movingTool: {fileID: 160081901}
-  focusTarget: {fileID: 5999714600850868680}
   ambient: {fileID: 312316329}
   newItem: {fileID: 122696084}
   newItemPitchRandom: 0.5
@@ -63312,7 +63311,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5954978875697466429}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a49b86baacfdec4d87bedf93ec55514, type: 3}
   m_Name: 
@@ -75106,13 +75105,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4208989830407847848}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.000007957219, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.161, z: -20.68}
+  m_LocalRotation: {x: 0.13052616, y: -0.000008725623, z: 0.0000011487497, w: 0.9914449}
+  m_LocalPosition: {x: 0, y: 1.5, z: -20.68}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -0.001, z: 0}
+  m_LocalEulerAnglesHint: {x: 15, y: -0.001, z: 0}
 --- !u!33 &7796000937218806090
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -14,7 +14,7 @@ namespace CameraControl
 
         public bool IsMoving { get; private set; }
         public bool IsFocused { get; private set; }
-
+        
         public CameraFocusController(float moveSpeed)
         {
             _moveSpeed = Mathf.Max(0.01f, moveSpeed);

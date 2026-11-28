@@ -43,6 +43,7 @@ namespace Chairs.Visiters
             if (remainingTime == -1)
             {
                 ConfirmPurchase(false, 0);
+                UIWindowsParentController.CloseWindow("buyer-visiter");
                 return true;
             }
             BuyerVisiterUIController.RedrawTimer(remainingTime);

@@ -6,6 +6,8 @@ namespace CameraControl
 {
     public class CameraFocusManager : MonoBehaviour
     {
+        private static CameraFocusManager _instance;
+        
         [SerializeField] private Camera targetCamera;
         [SerializeField] private EdgeCameraLookManager edgeLookManager;
         [SerializeField, Min(0.1f)] private float moveSpeed = 3f;
@@ -20,6 +22,8 @@ namespace CameraControl
 
         private void Awake()
         {
+            _instance = this;
+            
             if (targetCamera == null)
                 targetCamera = GetComponent<Camera>();
             if (targetCamera == null)
@@ -76,13 +80,13 @@ namespace CameraControl
             SetEdgeLookEnabled(false);
         }
 
-        private void TryReturn()
+        public static void TryReturn()
         {
-            if (!_hasHome)
+            if (!_instance._hasHome)
                 return;
 
-            _focusedTarget = null;
-            _controller.Return(targetCamera.transform.position, targetCamera.transform.rotation, _homePosition, _homeRotation);
+            _instance._focusedTarget = null;
+            _instance._controller.Return(_instance.targetCamera.transform.position, _instance.targetCamera.transform.rotation, _instance._homePosition, _instance._homeRotation);
         }
 
         private void UpdateMovement()

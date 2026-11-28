@@ -18,8 +18,12 @@ namespace CameraControl
 
         private EdgeCameraLookController _controller;
 
+        public static bool CanMove = true;
+
         private void Awake()
         {
+            CanMove = true;
+            
             _controller = new EdgeCameraLookController(
                 edgeSize, minRotationSpeed, maxRotationSpeed, rotationSmoothing);
         }
@@ -31,7 +35,7 @@ namespace CameraControl
 
         private void Update()
         {
-            if (EndingsManager.GameEnded)
+            if (EndingsManager.GameEnded || !CanMove)
                 return;
             
             if (!TryGetMouseX(out var mouseX))

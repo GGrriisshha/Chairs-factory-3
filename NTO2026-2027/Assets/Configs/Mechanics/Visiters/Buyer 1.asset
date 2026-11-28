@@ -27,8 +27,8 @@ MonoBehaviour:
     minQuality: 0
     maxQuality: 50
     maxTime: 120
-    coinsPerMinQuality: 1
-    coinsPerQualityExcess: 2
+    coinsPerMinQuality: 2
+    coinsPerQualityExcess: 4
     reputationOnSuccessPerMinQuality: 1
     reputationOnSuccessPerQualityExcess: 2
     reputationOnFailurePerMinQuality: -1

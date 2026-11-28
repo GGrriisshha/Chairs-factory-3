@@ -70,7 +70,8 @@ namespace Chairs.MovingTool
             
             _moving = false;
             _currentTool.Outline.enabled = false;
-            _currentTool.MovingSource.Stop();
+            if (_currentTool.MovingSource != null)
+                _currentTool.MovingSource.Stop();
             _currentTool = null;
         }
 
@@ -89,7 +90,8 @@ namespace Chairs.MovingTool
                 throw new Exception();
             _planeLocalHitPoint = _currentTool.Target.position - hitWithPlane;
             
-            _currentTool.MovingSource.Play();
+            if (_currentTool.MovingSource != null)
+                _currentTool.MovingSource.Play();
         }
 
         private void UpdateOutline()
