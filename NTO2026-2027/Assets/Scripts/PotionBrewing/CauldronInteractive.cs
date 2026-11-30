@@ -49,9 +49,8 @@ namespace Chairs.PotionBrewing
 
             if (PlayerInventoryController.PlayerSlot.Item != null && PlayerInventoryController.PlayerSlot.Item.IsPotionIngredient)
             {
-                var toAdd = mouseId == 0 ? PlayerInventoryController.PlayerSlot.Amount : 1;
-                CauldronUIController.AddItems(PlayerInventoryController.PlayerSlot.Item, toAdd);
-                PlayerInventoryController.PlayerSlot.SetItem(PlayerInventoryController.PlayerSlot.Item, PlayerInventoryController.PlayerSlot.Amount - toAdd);
+                CauldronUIController.AddItems(PlayerInventoryController.PlayerSlot.Item, 1);
+                PlayerInventoryController.PlayerSlot.SetItem(PlayerInventoryController.PlayerSlot.Item, PlayerInventoryController.PlayerSlot.Amount - 1);
                 
                 newItem.pitch = Random.Range(1 - newItemPitchRandom, 1 + newItemPitchRandom);
                 newItem.Play();

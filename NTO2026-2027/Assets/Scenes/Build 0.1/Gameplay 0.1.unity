@@ -1305,7 +1305,7 @@ MonoBehaviour:
   rotationTarget: {fileID: 948619200}
   maxDistance: 0.25
   outline: {fileID: 160081899}
-  maxVelocity: 0.01
+  maxVelocity: 0.015
   movingSource: {fileID: 0}
 --- !u!1 &165571915
 GameObject:

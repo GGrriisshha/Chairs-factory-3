@@ -25,7 +25,7 @@ MonoBehaviour:
     potion: {fileID: 11400000, guid: c5b28d097abdd134f96f209ef1c768f0, type: 2}
     minQuality: 0
     maxQuality: 50
-    maxTime: 90
+    maxTime: 300
     coinsPerMinQuality: 4
     coinsPerQualityExcess: 2
     reputationOnSuccessPerMinQuality: 3

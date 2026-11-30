@@ -92,6 +92,7 @@ namespace Chairs.PotionBrewing
             {
                 var instance = _config.PotionTemplate.Instantiate();
                 instance.name = potion.Id;
+                instance.Q<Image>("element").sprite = potion.Icon;
                 instance.style.position = Position.Absolute;
                 instance.style.translate = GetPositionOnMap(potion.BrewingCenter);
                 _minigameMap.Add(instance);

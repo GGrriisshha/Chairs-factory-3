@@ -25,12 +25,12 @@ MonoBehaviour:
     potion: {fileID: 11400000, guid: 7d2f3f449a818bb4486fe35471d1a1fe, type: 2}
     minQuality: 31
     maxQuality: 68
-    maxTime: 120
-    coinsPerMinQuality: 2
-    coinsPerQualityExcess: 4
-    reputationOnSuccessPerMinQuality: -10
-    reputationOnSuccessPerQualityExcess: -20
-    reputationOnFailurePerMinQuality: 10
+    maxTime: 300
+    coinsPerMinQuality: 4
+    coinsPerQualityExcess: 6
+    reputationOnSuccessPerMinQuality: -3
+    reputationOnSuccessPerQualityExcess: -4
+    reputationOnFailurePerMinQuality: 3
   dialoguesOnSuccess:
   - {fileID: 11400000, guid: cff1a71488e584b49b97bf569e94ae67, type: 2}
   dialoguesOnFailure:
