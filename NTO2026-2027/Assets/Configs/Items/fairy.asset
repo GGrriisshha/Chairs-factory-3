@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
+  m_Name: fairy
+  m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
+  itemId: fairy
+  itemName: "\u0411\u0430\u0431\u043E\u0447\u043A\u0430\u0432\u0438\u0434\u043D\u0430\u044F \u0444\u0435\u044F"
+  itemDescription: "\u041D\u0435 \u0441\u0442\u043E\u0438\u0442 \u043E\u0431\u044C\u0435\u0434\u0438\u043D\u044F\u0442\u044C \u0435\u0435 \u0441 \u0441\u0443\u0445\u043E\u0439 \u0432\u0435\u0440\u0438\u0434\u0438\u0435\u0439 \u0438 \u0437\u0443\u0431\u043E\u043C"
+  maxStack: 60
+  itemIcon: {fileID: 1653516988606184736, guid: f04f37ed086dd584b8be65ef349d34ce, type: 3}
+  representationPrefab: {fileID: -5567138086738255870, guid: 84e4c9e8bf926e4478ec45594a94c2aa, type: 3}
+  isPotionIngredient: 1
+  path:
+    points:
+    - {x: 0, y: 0}
+    - {x: -39, y: 2.3}
+    - {x: -60.5, y: 12.5}
+    speed: 10
+    size: 0.01
+  isPotion: 0
+  brewingCenter: {x: 0, y: 0}
+  brewingSuccessRadius: 1
+  tags:
+    tags:
+    - dryer--ingredient
+    - mixing--ingredient
+  isTimeCraftingStationSpeedChanger: 0
+  timeCraftingStationSpeedModifier: 0
+  potItemRepresentation: {fileID: 0}

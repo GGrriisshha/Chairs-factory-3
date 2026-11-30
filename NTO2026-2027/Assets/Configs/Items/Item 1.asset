@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
   m_Name: Item 1
   m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
-  itemId: item-1
+  itemId: item_1
   itemName: Item 1
   itemDescription: "\u041F\u0440\u0438\u0432\u0435\u0442\n\u041F\u0440\u0438\u0432\u0435\u0442"
   maxStack: 60

@@ -10,23 +10,23 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.071057
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000000017689814
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -29.415009
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalRotation.y
@@ -34,7 +34,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -63,5 +63,31 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 4179250039351150100}
   m_SourcePrefab: {fileID: 100100000, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
+--- !u!1 &3252236326449269037 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
+  m_PrefabInstance: {fileID: 2441842035568440444}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4179250039351150100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3252236326449269037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34443f75e81f48ebac6f9ef5b71c14f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Items::Chairs.Items.ItemRepresentation
+  renderer: {fileID: 3900891080170596600}
+--- !u!23 &3900891080170596600 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 200ff100a9172bb449a4affe76fa28c4, type: 3}
+  m_PrefabInstance: {fileID: 2441842035568440444}
+  m_PrefabAsset: {fileID: 0}

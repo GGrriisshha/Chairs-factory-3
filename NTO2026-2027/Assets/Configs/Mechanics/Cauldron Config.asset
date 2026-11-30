@@ -13,12 +13,16 @@ MonoBehaviour:
   m_Name: Cauldron Config
   m_EditorClassIdentifier: Chairs.PotionBrewing::Chairs.PotionBrewing.CauldronConfig
   areas:
-  - min: {x: 349.9994, y: 260.99808}
-    max: {x: 497.99988, y: 494.9994}
-  - min: {x: 3.9990234, y: 4.002323}
-    max: {x: 160.39948, y: 209.00116}
-  - min: {x: 67.39948, y: 294.00116}
-    max: {x: 202.39948, y: 452.00116}
+  - min: {x: 272.7999, y: 342.25018}
+    max: {x: 332.60007, y: 499.70032}
+  - min: {x: 340.1, y: 208.79999}
+    max: {x: 499.40002, y: 269.4}
+  - min: {x: -0.19999027, y: 291.49997}
+    max: {x: 140.10002, y: 365.9}
+  - min: {x: 70.5, y: 70.1}
+    max: {x: 200, y: 199.7}
+  - min: {x: 339.99997, y: 70.11749}
+    max: {x: 403.03998, y: 208.79}
   size: {x: 500, y: 500}
   potions:
   - {fileID: 11400000, guid: 95c6068253d491a488325ccd3556a777, type: 2}

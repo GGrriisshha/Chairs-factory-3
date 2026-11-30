@@ -18,31 +18,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.657
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.09
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.21
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5000001
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.5000001
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.49999988
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.49999985
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -62,10 +62,36 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4d7c2fcb76531634e806620dc3fda3cf, type: 2}
     - target: {fileID: 919132149155446097, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
       propertyPath: m_Name
-      value: Clover (1)
+      value: Dried Clover
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 201835582241219241}
   m_SourcePrefab: {fileID: 100100000, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
+--- !u!1 &3276456186062826075 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
+  m_PrefabInstance: {fileID: 2430015647576151818}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &201835582241219241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3276456186062826075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34443f75e81f48ebac6f9ef5b71c14f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Chairs.Items::Chairs.Items.ItemRepresentation
+  renderer: {fileID: 3925084963770747790}
+--- !u!23 &3925084963770747790 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ccb4d21582db7bf48aee6f4563e13797, type: 3}
+  m_PrefabInstance: {fileID: 2430015647576151818}
+  m_PrefabAsset: {fileID: 0}

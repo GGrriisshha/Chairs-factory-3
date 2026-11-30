@@ -14,32 +14,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Crafting::Chairs.Crafting.CraftingRecipesConfig
   recipes:
   - inputIngredients:
-    - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+    - item: {fileID: 11400000, guid: 1a36ede17056394488afa4b3d380f373, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    - item: {fileID: 11400000, guid: a78d3329d039d5e4aab37eaa2262e142, type: 2}
       tag: 
       amount: 2
       type: 0
-    - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
+    - item: {fileID: 11400000, guid: 33301fc20cf22144a8acb66de366e26c, type: 2}
       tag: 
-      amount: 2
+      amount: 3
       type: 0
     result:
-    - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-      minAmount: 5
-      maxAmount: 10
-    minCraftTime: 5
-    maxCraftTime: 10
+    - item: {fileID: 11400000, guid: 72b500ff562bed04e98bf80e5992689c, type: 2}
+      minAmount: 1
+      maxAmount: 2
+    minCraftTime: 15
+    maxCraftTime: 20
   - inputIngredients:
-    - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+    - item: {fileID: 11400000, guid: 1a36ede17056394488afa4b3d380f373, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    - item: {fileID: 11400000, guid: a78d3329d039d5e4aab37eaa2262e142, type: 2}
       tag: 
       amount: 2
       type: 0
-    - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
+    - item: {fileID: 11400000, guid: 120d736ba23f91f4b9599af1ac0e9646, type: 2}
+      tag: 
+      amount: 3
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: 72b500ff562bed04e98bf80e5992689c, type: 2}
+      minAmount: 1
+      maxAmount: 2
+    minCraftTime: 15
+    maxCraftTime: 20
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 1a36ede17056394488afa4b3d380f373, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    - item: {fileID: 11400000, guid: a78d3329d039d5e4aab37eaa2262e142, type: 2}
+      tag: 
+      amount: 2
+      type: 0
+    - item: {fileID: 11400000, guid: 59e7991974d16184a9083993ccd10b18, type: 2}
+      tag: 
+      amount: 3
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: 72b500ff562bed04e98bf80e5992689c, type: 2}
+      minAmount: 1
+      maxAmount: 2
+    minCraftTime: 15
+    maxCraftTime: 20
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 5ad78a393b35337408f1a47ba60f7b22, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    - item: {fileID: 11400000, guid: 9bc6207be15db214995d351ced31edd2, type: 2}
       tag: 
       amount: 2
       type: 0
     result:
-    - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
-      minAmount: 20
-      maxAmount: 30
-    minCraftTime: 5
-    maxCraftTime: 10
+    - item: {fileID: 11400000, guid: 5ad78a393b35337408f1a47ba60f7b22, type: 2}
+      minAmount: 3
+      maxAmount: 5
+    minCraftTime: 15
+    maxCraftTime: 20

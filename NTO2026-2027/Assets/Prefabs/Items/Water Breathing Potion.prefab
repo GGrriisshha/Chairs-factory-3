@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41db4a9fd0d14ce44a586ca66ad42dce, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.478715
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41db4a9fd0d14ce44a586ca66ad42dce, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.14996211
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41db4a9fd0d14ce44a586ca66ad42dce, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -27.503223
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 41db4a9fd0d14ce44a586ca66ad42dce, type: 3}
       propertyPath: m_LocalRotation.w
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9cb68e2db1fcb0a489ba2069c03ca0ba, type: 2}
     - target: {fileID: 919132149155446097, guid: 41db4a9fd0d14ce44a586ca66ad42dce, type: 3}
       propertyPath: m_Name
-      value: bottle4 (1)
+      value: Water Breathing Potion
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

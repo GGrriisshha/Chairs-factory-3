@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Endings::Endings.EndingConfig
   minCoins: 0
   maxCoins: 10
-  minReputation: -1000000
+  minReputation: 0
   maxReputation: 1000000
   grades:
   - minTime: 0
@@ -26,4 +26,4 @@ MonoBehaviour:
     gradeDisplayTitle: "\u0425\u043E\u0440\u043E\u0448\u043E"
     description: "\u0425\u043E\u0440\u043E\u0448\u043E \u041F\u0440\u043E\u0438\u0433\u0440\u044B\u0448"
   backgroundSprite: {fileID: -6017578517552686778, guid: b41bf518397ebb44784ae802cfb14b43, type: 3}
-  title: "\u0412\u044B \u043F\u0440\u043E\u0438\u0433\u0440\u0430\u043B\u0438."
+  title: "\u0412\u0430\u0448\u0438 \u0434\u0435\u043B\u0430 \u0441\u0442\u0430\u043B\u0438 \u0441\u043E\u0432\u0441\u0435\u043C \u043F\u043B\u043E\u0445\u0438. \u0412\u044B \u043E\u0431\u0430\u043D\u043A\u0440\u043E\u0442\u0438\u043B\u0438\u0441\u044C \u0438 \u043F\u043E\u0448\u043B\u0438 \u043E\u0442\u0440\u0430\u0431\u043E\u0442\u0430\u0442\u044C \u0434\u043E\u043B\u0433\u0438 \u043D\u0430 \u043E\u0431\u044B\u0447\u043D\u0443\u044E \u0440\u0430\u0431\u043E\u0442\u0443"

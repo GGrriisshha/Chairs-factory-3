@@ -14,15 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Inventory::Chairs.Inventory.PlayerInventoryConfig
   amountOfSlots: 5
   items:
-  - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+  - item: {fileID: 11400000, guid: 9bc6207be15db214995d351ced31edd2, type: 2}
     amount: 10
     slotIndex: 2
-  - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
+  - item: {fileID: 11400000, guid: 4c0502f18ce096b4b805cd2ba9ebe398, type: 2}
     amount: 20
     slotIndex: 4
-  - item: {fileID: 11400000, guid: f429b4d2eb15ad14eb198f79a7387eb1, type: 2}
+  - item: {fileID: 11400000, guid: 5fe165022ec13314e9b802733ccf1731, type: 2}
     amount: 20
     slotIndex: 3
+  - item: {fileID: 11400000, guid: a78d3329d039d5e4aab37eaa2262e142, type: 2}
+    amount: 20
+    slotIndex: 0
+  - item: {fileID: 11400000, guid: 1a36ede17056394488afa4b3d380f373, type: 2}
+    amount: 20
+    slotIndex: 1
   uiName: 
   playerItemPlaneLayerMask:
     serializedVersion: 2

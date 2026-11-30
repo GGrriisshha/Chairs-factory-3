@@ -14,13 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Crafting::Chairs.Crafting.CraftingRecipesConfig
   recipes:
   - inputIngredients:
-    - item: {fileID: 11400000, guid: 68edec27022b01349880c8a00349d290, type: 2}
+    - item: {fileID: 11400000, guid: 1193c2d145239094b840c549071d24ec, type: 2}
       tag: 
       amount: 1
       type: 0
     result:
-    - item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-      minAmount: 1
-      maxAmount: 3
-    minCraftTime: 60
-    maxCraftTime: 120
+    - item: {fileID: 11400000, guid: e4db3113d0ecdec43888ed91a14ec10d, type: 2}
+      minAmount: 3
+      maxAmount: 5
+    minCraftTime: 20
+    maxCraftTime: 30
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 5fe165022ec13314e9b802733ccf1731, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: 4c0502f18ce096b4b805cd2ba9ebe398, type: 2}
+      minAmount: 3
+      maxAmount: 5
+    minCraftTime: 20
+    maxCraftTime: 30
