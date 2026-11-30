@@ -48,6 +48,7 @@ namespace Chairs.PotionBrewing
 
             var mainUIInstance = _config.MainUITemplate.Instantiate();
             Content.Add(mainUIInstance);
+            WindowParent.style.backgroundImage = new StyleBackground(_config.BackgroundSprite);
 
             _minigameMap = mainUIInstance.Q("minigame-map");
             _minigameMap.style.width = size;
@@ -61,22 +62,7 @@ namespace Chairs.PotionBrewing
 
             PointerPosition = Vector2.zero;
 
-            #if UNITY_EDITOR
-            foreach (var potion in _config.Potions)
-            {
-                _minigameMap.Add(new VisualElement
-                {
-                    style =
-                    {
-                        backgroundColor = Color.white,
-                        position = Position.Absolute,
-                        width = 10,
-                        height = 10,
-                        translate = GetPositionOnMap(potion.BrewingCenter)
-                    }
-                });
-            }
-            #endif
+            LoadPotions();
         }
 
         private void LoadAreas()
@@ -96,6 +82,18 @@ namespace Chairs.PotionBrewing
                 content.style.width = size.x;
                 content.style.height = size.y;
                 
+                _minigameMap.Add(instance);
+            }
+        }
+
+        private void LoadPotions()
+        {
+            foreach (var potion in _config.Potions)
+            {
+                var instance = _config.PotionTemplate.Instantiate();
+                instance.name = potion.Id;
+                instance.style.position = Position.Absolute;
+                instance.style.translate = GetPositionOnMap(potion.BrewingCenter);
                 _minigameMap.Add(instance);
             }
         }

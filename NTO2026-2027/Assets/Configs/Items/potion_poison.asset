@@ -24,7 +24,7 @@ MonoBehaviour:
     speed: 1
     size: 0.01
   isPotion: 1
-  brewingCenter: {x: 71.6, y: 448.80002}
+  brewingCenter: {x: 46, y: 46.999996}
   brewingSuccessRadius: 94.343414
   tags:
     tags: []

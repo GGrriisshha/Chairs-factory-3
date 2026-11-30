@@ -20,12 +20,16 @@ namespace Chairs.PotionBrewing
 
         [Header("UI"), SerializeField] private VisualTreeAsset mainUITemplate;
         [SerializeField] private VisualTreeAsset areaTemplate;
+        [SerializeField] private VisualTreeAsset potionTemplate;
+        [SerializeField] private Sprite backgroundSprite;
 
         public AreaBounds[] Areas => areas;
         public Vector2 Size => size;
         public Item[] Potions => potions.Select(p => p.GetItem()).Where(p => p.IsPotion).ToArray();
         public VisualTreeAsset MainUITemplate => mainUITemplate;
         public VisualTreeAsset AreaTemplate => areaTemplate;
+        public VisualTreeAsset PotionTemplate => potionTemplate;
+        public Sprite BackgroundSprite => backgroundSprite;
 
 #if UNITY_EDITOR
         public void SetSize(Vector2 newSize) => size = newSize;
