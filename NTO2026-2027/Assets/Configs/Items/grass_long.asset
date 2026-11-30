@@ -37,4 +37,4 @@ MonoBehaviour:
     - dryer--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 0
-  potItemRepresentation: {fileID: 0}
+  potItemRepresentation: {fileID: 5861788248049405149, guid: e3cbefd1ffbff8644b51c947150b095e, type: 3}

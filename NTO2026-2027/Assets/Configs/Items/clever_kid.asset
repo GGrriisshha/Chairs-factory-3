@@ -36,4 +36,4 @@ MonoBehaviour:
     - pots--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 0
-  potItemRepresentation: {fileID: 0}
+  potItemRepresentation: {fileID: 1401894177874571001, guid: c4f60d8a89590ca4b8083700513ce7b3, type: 3}

@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
   m_Name: Item 1
   m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
-  itemId: item_1
-  itemName: Item 1
-  itemDescription: "\u041F\u0440\u0438\u0432\u0435\u0442\n\u041F\u0440\u0438\u0432\u0435\u0442"
+  itemId: dry_long_grass
+  itemName: "\u0412\u044B\u0441\u0443\u0448\u0435\u043D\u043D\u0430\u044F \u0442\u0440\u0430\u0432\u0430"
+  itemDescription: "\u041F\u0430\u0445\u043D\u0435\u0442 \u0441\u043A\u043E\u0448\u0435\u043D\u043D\u043E\u0439 \u0442\u0440\u0430\u0432\u043E\u0439"
   maxStack: 60
-  itemIcon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  representationPrefab: {fileID: 4555602207965302278, guid: 643b02a3ba0ec3c4a9ebee7307269295, type: 3}
+  itemIcon: {fileID: -4035849087371590083, guid: a8076238e715a74468096498370d381c, type: 3}
+  representationPrefab: {fileID: -7279041403988875252, guid: a3e7d44c0e7a4534a9f510da5fc97413, type: 3}
   isPotionIngredient: 1
   path:
     points:

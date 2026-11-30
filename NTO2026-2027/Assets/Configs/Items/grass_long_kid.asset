@@ -17,7 +17,7 @@ MonoBehaviour:
   itemDescription: "\u0420\u0435\u0434\u043A\u0430\u044F \u0442\u0440\u0430\u0432\u0430 \u0447\u0442\u043E \u0440\u0430\u0441\u0442\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0443 \u043F\u043E\u0434\u043D\u043E\u0436\u044C\u044F \u0433\u043E\u0440\u044B"
   maxStack: 60
   itemIcon: {fileID: -3534160869684895240, guid: 0336db70d9ae5c04b8e61a8b62cf7b67, type: 3}
-  representationPrefab: {fileID: 8451934469948394824, guid: e3cbefd1ffbff8644b51c947150b095e, type: 3}
+  representationPrefab: {fileID: -4900226504790292449, guid: e3cbefd1ffbff8644b51c947150b095e, type: 3}
   isPotionIngredient: 0
   path:
     points:
@@ -36,4 +36,4 @@ MonoBehaviour:
     - pots--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 0
-  potItemRepresentation: {fileID: 0}
+  potItemRepresentation: {fileID: 5861788248049405149, guid: e3cbefd1ffbff8644b51c947150b095e, type: 3}

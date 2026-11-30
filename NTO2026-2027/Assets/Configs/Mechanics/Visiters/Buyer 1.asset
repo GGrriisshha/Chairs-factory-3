@@ -23,9 +23,9 @@ MonoBehaviour:
   endDialogues: []
   purchases:
   - chancePart: 1
-    potion: {fileID: 11400000, guid: 95c6068253d491a488325ccd3556a777, type: 2}
+    potion: {fileID: 11400000, guid: 8d4eea33f712d2245ac529631b8ef75d, type: 2}
     minQuality: 0
-    maxQuality: 50
+    maxQuality: 40
     maxTime: 120
     coinsPerMinQuality: 2
     coinsPerQualityExcess: 4

@@ -36,4 +36,4 @@ MonoBehaviour:
     - crushing--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 2
-  potItemRepresentation: {fileID: 652408529878219530, guid: babc0f33089cd8642950ff5eb8aaeb53, type: 3}
+  potItemRepresentation: {fileID: 6390070490181877576, guid: 3899f5ac3daaa3842af374b6f512e67c, type: 3}

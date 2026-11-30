@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Item 3
   m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
   itemId: item-3
-  itemName: Item 3
-  itemDescription: "\u0444\u044B\u0432\u0434\u043B\u0444\u0437\u0432\u044B\u0437\u0444\n\n\u0444\u044B\u0432\u0444"
+  itemName: "\u0416\u0451\u043B\u0442\u044B\u0439 \u043A\u0430\u043C\u0443\u0448\u0435\u043A"
+  itemDescription: "\u0418\u0437\u0434\u0430\u0451\u0442 \u043F\u0440\u0438\u044F\u0442\u043D\u044B\u0439 \u0436\u0451\u043B\u0442\u044B\u0439 \u0441\u0432\u0435\u0442"
   maxStack: 60
   itemIcon: {fileID: -9140022100618961160, guid: 4ce1d52d2c39fa74e93269e8c608dcc5, type: 3}
-  representationPrefab: {fileID: -5726572993791457698, guid: a7ed05494da599043afd84b36979b84c, type: 3}
+  representationPrefab: {fileID: -2010702960300879092, guid: 3899f5ac3daaa3842af374b6f512e67c, type: 3}
   isPotionIngredient: 0
   path:
     points:
@@ -36,4 +36,4 @@ MonoBehaviour:
     - mixing--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 2
-  potItemRepresentation: {fileID: 652408529878219530, guid: babc0f33089cd8642950ff5eb8aaeb53, type: 3}
+  potItemRepresentation: {fileID: 6559328803078194773, guid: a7707de5429b91d4d8aa4b952cde40b6, type: 3}
