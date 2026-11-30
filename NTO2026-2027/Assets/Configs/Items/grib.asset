@@ -34,6 +34,7 @@ MonoBehaviour:
     tags:
     - dryer--ingredient
     - mixing--ingredient
+    - crushing--ingredient
   isTimeCraftingStationSpeedChanger: 0
   timeCraftingStationSpeedModifier: 0
   potItemRepresentation: {fileID: 1240221511602404657, guid: b2c0401f3c1deac4dbe4390dd8021424, type: 3}
