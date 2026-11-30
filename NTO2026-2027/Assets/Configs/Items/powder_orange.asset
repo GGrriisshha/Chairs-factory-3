@@ -22,8 +22,8 @@ MonoBehaviour:
   path:
     points:
     - {x: 0, y: 0}
-    - {x: -14.7, y: 33.1}
-    - {x: 21.9, y: -17.3}
+    - {x: -33, y: 63}
+    - {x: -48.999996, y: 57.000004}
     speed: 10
     size: 0.01
   isPotion: 0

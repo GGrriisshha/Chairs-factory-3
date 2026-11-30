@@ -22,9 +22,9 @@ MonoBehaviour:
   path:
     points:
     - {x: 0, y: 0}
-    - {x: 8.9, y: 22.8}
-    - {x: -8.099999, y: 14.8}
-    - {x: 0.59999996, y: 39}
+    - {x: 38, y: 41}
+    - {x: -4, y: 37}
+    - {x: 22, y: 85}
     speed: 10
     size: 0.01
   isPotion: 0
