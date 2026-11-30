@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:VisualElement name="minigame-map" style="flex-grow: 1; overflow: hidden;">
         <ui:VisualElement name="minigame-pointer" style="flex-grow: 1; position: absolute;">
-            <ui:VisualElement name="minigame-icon" style="flex-grow: 1; width: 20px; height: 20px; background-image: url(&quot;project://database/Assets/UI%20Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss?fileID=4154780841294389669&amp;guid=0951936c2a37fdc40a8fdcddcfda89a6&amp;type=3#arrow-down&quot;); translate: -50% -50%; min-width: 20px; min-height: 20px; max-width: 20px; max-height: 20px;"/>
+            <ui:VisualElement name="minigame-icon" style="flex-grow: 1; width: 40px; height: 40px; background-image: url(&quot;project://database/Assets/GGrriisshha/Sprites/hat.png?fileID=2800000&amp;guid=57aec6be3644ef64496efe6bb03e5342&amp;type=3#hat&quot;); translate: -50% -50%; min-width: 40px; min-height: 40px; max-width: 40px; max-height: 40px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

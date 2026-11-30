@@ -32,4 +32,4 @@ MonoBehaviour:
   mainUITemplate: {fileID: 9197481963319205126, guid: 7fea56d4fcb383a4592a420d572a81c9, type: 3}
   areaTemplate: {fileID: 9197481963319205126, guid: cc9c39afd6de0ac4581628861f651de0, type: 3}
   potionTemplate: {fileID: 9197481963319205126, guid: 9dceecfb6f645f24f9f32f9949261e96, type: 3}
-  backgroundSprite: {fileID: -1469909079130451432, guid: 6717198d9c621db468fa985e37688847, type: 3}
+  backgroundSprite: {fileID: 2045492094208909694, guid: 417399ae3889fb74c92d6885126ceef2, type: 3}

@@ -27,7 +27,7 @@ namespace Chairs.Dialogues
             var instance = template.Instantiate();
             _phraseLabel = instance.Q<Label>("phrase");
             Content.Add(instance);
-            Content.RegisterCallback<PointerDownEvent>(e =>
+            WindowParent.RegisterCallback<PointerDownEvent>(e =>
             {
                 if (e.button == 0)
                     _controller.TryToMove();

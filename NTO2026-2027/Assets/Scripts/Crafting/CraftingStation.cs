@@ -126,6 +126,8 @@ namespace Chairs.Crafting
                     RecipesDone.Remove(recipe);
                     _inputItemsAmount -= recipe.GetRecipe().GetInputItemsAmount();
                 }
+                
+                ScanForRecipes();
             }
         }
         
