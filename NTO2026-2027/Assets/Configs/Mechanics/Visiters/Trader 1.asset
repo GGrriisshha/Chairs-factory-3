@@ -28,30 +28,6 @@ MonoBehaviour:
     minPrice: 6
     maxPrice: 15
   - chancePart: 1
-    item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-    minAmount: 15
-    maxAmount: 20
-    minPrice: 5
-    maxPrice: 10
-  - chancePart: 1
-    item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-    minAmount: 15
-    maxAmount: 30
-    minPrice: 3
-    maxPrice: 6
-  - chancePart: 1
-    item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-    minAmount: 15
-    maxAmount: 30
-    minPrice: 3
-    maxPrice: 6
-  - chancePart: 1
-    item: {fileID: 11400000, guid: d65d2f2b1aacf2d428b66ab9c1e6b99f, type: 2}
-    minAmount: 1
-    maxAmount: 6
-    minPrice: 6
-    maxPrice: 8
-  - chancePart: 1
     item: {fileID: 11400000, guid: a78d3329d039d5e4aab37eaa2262e142, type: 2}
     minAmount: 1
     maxAmount: 3

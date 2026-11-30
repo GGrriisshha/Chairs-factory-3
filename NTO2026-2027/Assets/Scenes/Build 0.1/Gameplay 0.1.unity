@@ -4389,8 +4389,8 @@ MonoBehaviour:
   document: {fileID: 70636662}
   endings:
   - {fileID: 11400000, guid: d01e4d4eba78cbf4fbb9984fd18969f8, type: 2}
-  - {fileID: 11400000, guid: 3b6e9c392cf005941b35f887f6d18402, type: 2}
-  - {fileID: 11400000, guid: bc5681781c09cb344a50e4379e2859b4, type: 2}
+  - {fileID: 11400000, guid: be2dde35424d09b45847fa5b452b20af, type: 2}
+  - {fileID: 11400000, guid: a682bb09ae651c64c829b56c4d0f5040, type: 2}
 --- !u!1 &383946822
 GameObject:
   m_ObjectHideFlags: 0
@@ -14973,8 +14973,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4ed7a6e6a9c430c49a5b44115b1222b7, type: 2}
   - {fileID: 11400000, guid: cd5ad23e274d25e44a5be44b261dd5e1, type: 2}
   - {fileID: 11400000, guid: 73def4797fc39ba49bdbc0ac4f39f610, type: 2}
-  - {fileID: 11400000, guid: c2015c6055ca3084ab14ce3e5cd40d6d, type: 2}
-  - {fileID: 11400000, guid: cbe9b8cb900606c4985e1514adc1014d, type: 2}
   visitersWindowsFollowable: {fileID: 874084235}
   coins: 100
   reputation: 0

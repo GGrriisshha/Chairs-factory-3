@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.DialogueConfig
   phrases:
   - phraseTitle: 
-    phraseText: "\u0421 \u0432\u0430\u043C\u0438 \u043F\u0440\u0438\u044F\u0442\u043D\u043E \u0438\u043C\u0435\u0442\u044C \u0434\u0435\u043B\u043E"
+    phraseText: "\u0421 \u0432\u0430\u043C\u0438 \u043F\u0440\u0438\u044F\u0442\u043D\u043E \u0438\u043C\u0435\u0442\u044C \u0434\u0435\u043B\u043E!"
     characterDuration: 0.03
   - phraseTitle: 
-    phraseText: "\u0415\u0449\u0435 \u0432\u0435\u0440\u043D\u0443\u0441\u044C"
-    characterDuration: 0.06
+    phraseText: "\u0415\u0449\u0435 \u0432\u0435\u0440\u043D\u0443\u0441\u044C!"
+    characterDuration: 0.03
