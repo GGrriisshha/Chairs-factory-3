@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
+  m_Name: dandelion
+  m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
+  itemId: dadelion
+  itemName: "\u041E\u0434\u0443\u0432\u0430\u043D\u0447\u0438\u043A"
+  itemDescription: "\u0415\u0433\u043E \u0441\u0435\u043C\u0435\u043D\u0430 \u0440\u0430\u0437\u043B\u0435\u0442\u0430\u044E\u0442\u0441\u044F \u043E\u0442 \u043C\u0430\u043B\u0435\u0439\u0448\u0435\u0433\u043E \u043F\u0440\u0438\u043A\u043E\u0441\u043D\u043E\u0432\u0435\u043D\u0438\u044F"
+  maxStack: 60
+  itemIcon: {fileID: -270125197025380968, guid: 76af3d94239d0d8429106359beb74a50, type: 3}
+  representationPrefab: {fileID: 4908972760600087, guid: d001a34ef7f31014e97d57fbef7d710e, type: 3}
+  isPotionIngredient: 1
+  path:
+    points:
+    - {x: 0, y: 0}
+    - {x: -15.2, y: 6.8}
+    - {x: -26.099998, y: -7.7}
+    - {x: -33.199997, y: -26.7}
+    - {x: -73.899994, y: -34.1}
+    speed: 10
+    size: 0.01
+  isPotion: 0
+  brewingCenter: {x: 0, y: 0}
+  brewingSuccessRadius: 1
+  tags:
+    tags:
+    - mixing--ingredient
+  isTimeCraftingStationSpeedChanger: 0
+  timeCraftingStationSpeedModifier: 0
+  potItemRepresentation: {fileID: 7308053637265341383, guid: d001a34ef7f31014e97d57fbef7d710e, type: 3}

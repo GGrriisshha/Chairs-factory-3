@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
   m_Name: zub
   m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
-  itemId: zub
+  itemId: powder_zub
   itemName: "\u0417\u0443\u0431"
   itemDescription: "\u0414\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u043D\u0438\u043A\u0442\u043E \u043D\u0435 \u0437\u043D\u0430\u0435\u0442 \u0447\u044C\u0438 \u044D\u0442\u0438 \u0437\u0443\u0431\u044B"
   maxStack: 60
@@ -22,12 +22,11 @@ MonoBehaviour:
   path:
     points:
     - {x: 0, y: 0}
-    - {x: -5.7999997, y: 16.199999}
-    - {x: 1.7, y: 20.699999}
-    - {x: 7, y: 17.2}
-    - {x: 11.4, y: 20.199999}
-    - {x: 18.699999, y: 17.3}
-    - {x: 13.3, y: -0.5}
+    - {x: -15.2, y: 6.8}
+    - {x: 1.7, y: -30.999998}
+    - {x: 19.8, y: -43.699997}
+    - {x: 29.5, y: -34.6}
+    - {x: 19.7, y: -30.599998}
     speed: 10
     size: 0.01
   isPotion: 0

@@ -46,3 +46,25 @@ MonoBehaviour:
       maxAmount: 1
     minCraftTime: 5
     maxCraftTime: 10
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 9bc6207be15db214995d351ced31edd2, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: f7c04ec4dd79f43468b03a390f64d421, type: 2}
+      minAmount: 1
+      maxAmount: 1
+    minCraftTime: 5
+    maxCraftTime: 10
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: ca37e083abaea1e45b07d4fb95637538, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: 049c991212312a84aba1c8ec2ea7df32, type: 2}
+      minAmount: 1
+      maxAmount: 1
+    minCraftTime: 5
+    maxCraftTime: 10

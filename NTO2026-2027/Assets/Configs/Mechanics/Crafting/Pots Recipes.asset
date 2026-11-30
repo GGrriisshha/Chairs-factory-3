@@ -20,9 +20,9 @@ MonoBehaviour:
       type: 0
     result:
     - item: {fileID: 11400000, guid: e4db3113d0ecdec43888ed91a14ec10d, type: 2}
-      minAmount: 3
-      maxAmount: 5
-    minCraftTime: 20
+      minAmount: 2
+      maxAmount: 4
+    minCraftTime: 15
     maxCraftTime: 30
   - inputIngredients:
     - item: {fileID: 11400000, guid: 5fe165022ec13314e9b802733ccf1731, type: 2}
@@ -31,7 +31,29 @@ MonoBehaviour:
       type: 0
     result:
     - item: {fileID: 11400000, guid: 4c0502f18ce096b4b805cd2ba9ebe398, type: 2}
-      minAmount: 3
-      maxAmount: 5
-    minCraftTime: 20
+      minAmount: 2
+      maxAmount: 4
+    minCraftTime: 15
+    maxCraftTime: 30
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: 80a2f4c2328b28441bd985de8a3f689a, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: 97310a7f4d4358c4eb4184a4c87490f8, type: 2}
+      minAmount: 2
+      maxAmount: 4
+    minCraftTime: 15
+    maxCraftTime: 30
+  - inputIngredients:
+    - item: {fileID: 11400000, guid: da32aedf3c6dbc946bd793c5ff2f5f26, type: 2}
+      tag: 
+      amount: 1
+      type: 0
+    result:
+    - item: {fileID: 11400000, guid: ca37e083abaea1e45b07d4fb95637538, type: 2}
+      minAmount: 2
+      maxAmount: 4
+    minCraftTime: 15
     maxCraftTime: 30

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a626ec277cd845bf8af9355ddc6dda49, type: 3}
+  m_Name: powder_zub
+  m_EditorClassIdentifier: Chairs.Items::Items.ScriptableObjects.ItemConfig
+  itemId: zub_powder
+  itemName: "\u0417\u0443\u0431\u043D\u043E\u0439 \u043F\u043E\u0440\u043E\u0448\u043E\u043A"
+  itemDescription: "\u042F\u0432\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0445 \u043D\u0435 \u0447\u0438\u0449\u0435\u043D\u043D\u044B\u0439 \u0437\u0443\u0431\u043E\u0432"
+  maxStack: 60
+  itemIcon: {fileID: -3683004140809926483, guid: 194c3c618b071434b8a0d152b36d67a6, type: 3}
+  representationPrefab: {fileID: -5573055508051520166, guid: da509dbf3a13a5d40961a400d24965f3, type: 3}
+  isPotionIngredient: 1
+  path:
+    points:
+    - {x: 0, y: 0}
+    - {x: -5.7999997, y: 16.199999}
+    - {x: 1.7, y: 20.699999}
+    - {x: 7, y: 17.2}
+    - {x: 11.4, y: 20.199999}
+    - {x: 18.699999, y: 17.3}
+    - {x: 13.3, y: -0.5}
+    speed: 10
+    size: 0.01
+  isPotion: 0
+  brewingCenter: {x: 0, y: 0}
+  brewingSuccessRadius: 1
+  tags:
+    tags:
+    - mixing--ingredient
+  isTimeCraftingStationSpeedChanger: 0
+  timeCraftingStationSpeedModifier: 0
+  potItemRepresentation: {fileID: 0}

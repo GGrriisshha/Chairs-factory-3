@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d346d2d4ac74ef38cd77f4f880bc932, type: 3}
+  m_Name: Trader dark 1
+  m_EditorClassIdentifier: Chairs.Visiters::Chairs.Visiters.TraderVisiterConfig
+  spawnPart: 3
+  minReputationToSpawn: -1000
+  maxReputationToSpawn: -150
+  visiterName: "\u0421\u0442\u0440\u0430\u043D\u043D\u044B\u0439 \u0442\u043E\u0440\u0433\u043E\u0432\u0435\u0446"
+  visiterPrefab: {fileID: 1461451453404772053, guid: 5e014a7f522e0c649ac60720a9a0a6f7, type: 3}
+  startDialogues:
+  - {fileID: 11400000, guid: 2b1352db564b1f24eb782c5c331a7592, type: 2}
+  - {fileID: 11400000, guid: d3407cd2d1ca51949a0f0fa3cce6a165, type: 2}
+  endDialogues: []
+  trades:
+  - chancePart: 0
+    item: {fileID: 11400000, guid: 72b500ff562bed04e98bf80e5992689c, type: 2}
+    minAmount: 1
+    maxAmount: 2
+    minPrice: 12
+    maxPrice: 18
+  minTradesAmount: 1
+  maxTradesAmount: 3
+  tradeSuccessfulDialogues:
+  - {fileID: 11400000, guid: 394c13248ee4c4d4fb976e0bed940d71, type: 2}
+  tradeFailedDialogues:
+  - {fileID: 11400000, guid: d266750233704d14f874465bc8d506c4, type: 2}
