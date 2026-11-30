@@ -15,7 +15,7 @@ MonoBehaviour:
   spawnPart: 3
   minReputationToSpawn: 800
   maxReputationToSpawn: 100000
-  visiterName: "\u0434\u0432\u043E\u0440\u0435\u0446\u043A\u0438\u0439"
+  visiterName: "\u0414\u0432\u043E\u0440\u0435\u0446\u043A\u0438\u0439"
   visiterPrefab: {fileID: 1461451453404772053, guid: 5e014a7f522e0c649ac60720a9a0a6f7, type: 3}
   startDialogues:
   - {fileID: 11400000, guid: 98ca2924cd5be5e48b889cd267f6e4e1, type: 2}
