@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Chairs.Visiters;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,7 +14,7 @@ namespace Endings
         public static bool GameEnded { get; private set; }
 
         private float _time;
-
+        
         private void Update()
         {
             if (GameEnded)

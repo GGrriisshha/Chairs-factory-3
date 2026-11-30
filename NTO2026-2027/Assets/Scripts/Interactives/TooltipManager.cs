@@ -38,6 +38,7 @@ namespace Chairs.Interactives
 
         private void Awake()
         {
+            _showLineTooltips = true;
             _instance = this;
             SetTooltipTargets();
             SetTooltipParent();
@@ -46,7 +47,7 @@ namespace Chairs.Interactives
             UIWindowView.OnPointerExited += _ => ShowLineTooltips = true;
         }
         
-        public static void SetTooltipTargets() => _instance._tooltipTargets = FindObjectsByType<LineTooltipTarget>();
+        private void SetTooltipTargets() => _tooltipTargets = FindObjectsByType<LineTooltipTarget>();
         
         private void SetTooltipParent()
         {
@@ -86,7 +87,7 @@ namespace Chairs.Interactives
         
         private void UpdateLineTooltips()
         {
-            var tooltipsToShow = _tooltipTargets.Where(t => t.ShowTooltip && t.OnScreen).ToList();
+            var tooltipsToShow = _tooltipTargets.Where(t => t.ShowTooltip && TargetOnScreen(t)).ToList();
 
             var tooltipsToRemove =
                 _activeTooltips.Where(t => !tooltipsToShow.Contains(t.Item1)).ToList();
@@ -117,6 +118,14 @@ namespace Chairs.Interactives
                 activeTooltip.Item3.style.minWidth = length;
                 activeTooltip.Item3.style.rotate = new StyleRotate(Quaternion.Euler(0, 0, angle));
             }
+        }
+
+        private bool TargetOnScreen(LineTooltipTarget target)
+        {
+            var position = target.Position;
+            var direction = (position - camera.transform.position).normalized;
+            var angle = Vector3.Angle(direction, camera.transform.forward);
+            return angle <= camera.fieldOfView;
         }
 
         private (float, float) GetTooltipAngleAndLength(LineTooltipTarget target)

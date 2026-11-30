@@ -6,6 +6,5 @@ namespace Chairs.Interactives
     {
         public Vector3 Position { get; }
         public bool ShowTooltip { get; }
-        public bool OnScreen { get; }
     }
 }

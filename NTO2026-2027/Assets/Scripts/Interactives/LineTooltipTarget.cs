@@ -8,9 +8,5 @@ namespace Chairs.Interactives
         
         public Vector3 Position => transform.position;
         public bool ShowTooltip => showTooltip;
-        public bool OnScreen { get; private set; }
-
-        private void OnBecameVisible() =>  OnScreen = true;
-        private void OnBecameInvisible() => OnScreen = false;
     }
 }
